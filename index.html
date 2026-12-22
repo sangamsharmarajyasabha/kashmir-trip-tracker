@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Kashmir trip waitlist tracker</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--panel:light-dark(#e3ecf0,#1a272e);--ink:light-dark(#121212,#eef3f5);--mute:light-dark(#4a5a63,#a9b8c0);--line:light-dark(#b9c8d0,#35464f);--blue:light-dark(#23607d,#7cc0df);--good:light-dark(#176b3a,#74d39c);--bad:light-dark(#b8200d,#ff8f80)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:32px 16px 48px}h1{font:600 clamp(30px,6vw,44px)/1.05 Georgia,serif;margin:0 0 10px}h2{font-size:20px;line-height:1.25;margin:0}p{margin:0}
+.mute{color:var(--mute);font-size:14px}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:28px 0 36px}
+.card{background:var(--panel);padding:20px;border-radius:8px;display:grid;gap:12px;align-content:start}.move{font-weight:600}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}.card td:last-child{text-align:right;color:var(--mute);padding-right:0}.card td:nth-child(2){font-weight:600}
+.scroll{overflow-x:auto;margin:10px 0 24px}.scroll table{min-width:720px}svg{display:block;width:100%;height:150px}svg text{font-size:13px;fill:var(--mute)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.card td{white-space:nowrap}</style></head><body><main>
+<h1>Kashmir trip waitlist tracker</h1><p id="sum">Loading the latest readings…</p>
+<section class="grid" id="cards"></section>
+<h2>Date-wise log</h2><p class="mute">Last reading of each day for all three passengers. “Up” is places gained since that ticket’s previous day.</p>
+<div class="scroll"><table><thead id="lh"></thead><tbody id="log"></tbody></table></div>
+<p class="mute">Each ticket’s first reading is the status printed on it, dated to its booking day. Later readings are from ConfirmTkt. Chances are ConfirmTkt’s own predictions and count RAC as confirmed. Charts follow Anil’s position; 0 means RAC or confirmed. This page is updated by hand, so check the time above.</p>
+</main><script>
+{
+const LEGS=[['22439','New Delhi → Katra','Thu 31 Dec, 06:00 – 14:20','5329'],['26403','Katra → Srinagar','Thu 31 Dec, 14:55 – 18:05','5485'],['26404','Srinagar → Katra','Sun 3 Jan, 08:00 – 11:05','3171'],['22440','Katra → New Delhi','Sun 3 Jan, 14:55 – 23:10','6656']];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const F=o=>new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',...o}),day=s=>F({day:'numeric',month:'short'}).format(new Date(s)),full=s=>F({day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(s));
+let D=[];
+const chart=(el,rows)=>{const w=el.clientWidth||300,h=150,ts=D.map(r=>+new Date(r.at)),a=Math.min(...ts),b=Math.max(...ts),mx=Math.max(...D.map(r=>r.n),1);
+const x=r=>26+(new Date(r.at)-a)/((b-a)||1)*(w-52),y=r=>126-r.n/mx*102,f=rows[0],l=rows.at(-1);
+el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.setAttribute('aria-label',`Waitlist position from ${f.n} on ${day(f.at)} to ${l.n} on ${day(l.at)}`);
+el.innerHTML=`<path d="M26 126H${w-26}" stroke="var(--line)"/><polyline points="${rows.map(r=>x(r)+','+y(r))}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`+rows.map(r=>`<circle cx="${x(r)}" cy="${y(r)}" r="4" fill="var(--blue)"><title>${esc(full(r.at)+': '+[r.p1,r.p2,r.p3].join(', '))}</title></circle>`).join('')+(x(l)-x(f)<40?[l]:[f,l]).map(r=>`<text x="${x(r)}" y="${y(r)-9}" text-anchor="middle">${esc(r.n)}</text>`).join('')+`<text x="26" y="145">${day(a)}</text><text x="${w-26}" y="145" text-anchor="end">${day(b)}</text>`;};
+const draw=()=>document.querySelectorAll('svg[data-t]').forEach(e=>{const r=D.filter(d=>d.leg===e.dataset.t);if(r.length)chart(e,r);});
+fetch('data.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{D=d.sort((a,b)=>new Date(a.at)-new Date(b.at));
+const last=LEGS.map(([t])=>D.filter(r=>r.leg===t).at(-1)).filter(Boolean),ok=last.filter(r=>[r.p1,r.p2,r.p3].every(p=>/^CNF/.test(p))).length;
+$('sum').textContent=`${ok} of 4 tickets fully confirmed. Last checked ${full(D.at(-1).at)} IST.`;
+$('cards').innerHTML=LEGS.map(([t,r,w,p])=>{const R=D.filter(q=>q.leg===t),f=R[0],l=R.at(-1);if(!l)return'';const g=f.n-l.n;
+return `<article class="card"><div><h2>${r}</h2><p class="mute">${w}<br>Train ${t} · PNR ending ${p}</p></div><p class="move" style="color:var(--${g<0?'bad':'good'})">${g<0?'Down':'Up'} ${Math.abs(g)} place${Math.abs(g)===1?'':'s'} since ${day(f.at)}</p><table>${['Anil','Deepak','Sangam'].map((n,i)=>`<tr><td>${n}</td><td>${esc(l['p'+(i+1)])}</td><td>${l['c'+(i+1)]==null?'':esc(l['c'+(i+1)])+'% chance'}</td></tr>`).join('')}</table><svg data-t="${t}" role="img"></svg></article>`;}).join('');
+const days={},prev={};D.forEach(r=>(days[r.at.slice(0,10)]??={})[r.leg]=r);
+$('lh').innerHTML='<tr><th>Date</th>'+LEGS.map(l=>`<th>${l[1]}</th>`).join('')+'</tr>';
+$('log').innerHTML=Object.keys(days).sort().map(k=>`<tr><td>${day(k+'T12:00:00+05:30')}</td>`+LEGS.map(([t])=>{const r=days[k][t];if(!r)return'<td>–</td>';const g=prev[t]==null?null:prev[t]-r.n;prev[t]=r.n;return`<td>${esc([r.p1,r.p2,r.p3].join(', ').replace(/, WL /g,', '))}${g==null?'':g>0?` (up ${g})`:g<0?` (down ${-g})`:' (no change)'}</td>`;}).join('')+'</tr>').reverse().join('');
+draw();addEventListener('resize',draw);}).catch(()=>{$('sum').textContent='The readings didn’t load. Please refresh the page.';});
+}
+</script></body></html>
