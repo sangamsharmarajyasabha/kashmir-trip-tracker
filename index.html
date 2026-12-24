@@ -49,7 +49,7 @@ input:checked+.chip .av{transform:scale(1.08) rotate(-6deg)}
 .seg span{display:grid;place-items:center;min-height:42px;padding:4px 10px;border-radius:11px;font-weight:600;text-align:center;line-height:1.2;transition:background .25s,box-shadow .25s}.seg input:checked+span{background:var(--panel);box-shadow:0 3px 10px -3px var(--shadow)}.seg input:focus-visible+span{outline:3px solid var(--crocus);outline-offset:1px}
 
 /* ---- the scene ---- */
-.hero{--h:max(220px,27.5vw);--u:calc(var(--h)/440);position:relative;overflow:hidden;background:var(--sky);height:calc(var(--h) + 124px);isolation:isolate}
+.hero{--h:max(220px,27.5vw);--u:calc(var(--h)/440);position:relative;overflow:hidden;overflow:clip;background:var(--sky);height:calc(var(--h) + 124px);isolation:isolate}
 .art{position:absolute;left:0;bottom:0;width:100%;height:var(--h);overflow:visible}
 .p1{stop-color:var(--p1)}.p2{stop-color:var(--p2)}.s1{stop-color:var(--shade)}.s2{stop-color:var(--s2)}.a1,.b1{stop-color:var(--a1)}.a2,.b2{stop-color:var(--a2)}.c1{stop-color:var(--b1)}.c2{stop-color:var(--b2)}.h1{stop-color:var(--h1)}.h2{stop-color:var(--h2)}.gl1{stop-color:var(--glow)}.gl2{stop-color:var(--glow);stop-opacity:0}
 .disc{fill:var(--orb)}.stars{opacity:var(--star);stroke:#fff;stroke-width:1.8;stroke-linecap:round;fill:none}.bank{fill:var(--bank)}.river{fill:var(--river)}
@@ -105,7 +105,7 @@ main{max-width:1220px;margin:auto;padding:6px max(18px,env(safe-area-inset-right
 .change{position:relative;margin-left:30px;padding:13px 0 13px 24px;font-size:15px;font-weight:500;color:var(--mute)}.change::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:8px;background:linear-gradient(var(--edge),var(--edge)) 50% 0/2px 100% no-repeat,linear-gradient(var(--edge) 2px,#0000 2px) 0 2px/8px 8px}
 .stamp{position:absolute;right:14px;bottom:18px;z-index:3;padding:3px 13px;border:3px solid var(--good);border-radius:9px;color:var(--good);background:var(--ink2);font-weight:800;font-stretch:118%;font-size:21px;transform:rotate(-9deg);animation:stamp .5s .9s cubic-bezier(.2,1.3,.4,1) both}@keyframes stamp{from{opacity:0;transform:rotate(-9deg) scale(2.4)}}
 .pulse{animation:pulse 1.6s .2s}@keyframes pulse{0%,60%{background:var(--flash);box-shadow:0 0 0 6px var(--flash);border-radius:4px}}
-.log{margin-top:42px}.log .mute{margin-top:6px}table{border-collapse:collapse;width:100%;margin-top:14px;font-variant-numeric:tabular-nums}th{font-weight:600}td,th{text-align:left;padding:11px 12px 11px 0;vertical-align:top;border-top:1px solid var(--line)}.dl{font-weight:600;font-size:15px;margin-left:7px;white-space:nowrap}.dl.up{color:var(--good)}.dl.down{color:var(--bad)}.dl.same{color:var(--mute);font-weight:400}.src{margin-top:22px;max-width:76ch}
+.log{margin-top:42px}.log .mute{margin-top:6px}table{border-collapse:collapse;width:100%;margin-top:14px;font-variant-numeric:tabular-nums}th{font-weight:600}td,th{text-align:left;padding:11px 12px 11px 0;vertical-align:top;border-top:1px solid var(--line)}.dl{font-weight:600;font-size:15px;margin-left:3px;white-space:nowrap}.dl.up{color:var(--good)}.dl.down{color:var(--bad)}.dl.same{color:var(--mute);font-weight:400}.src{margin-top:22px;max-width:76ch}
 
 /* ---- panels ---- */
 .panel{background:var(--panel);border-radius:22px;padding:20px 18px;display:grid;gap:16px;align-content:start;box-shadow:0 14px 34px -22px var(--shadow)}
@@ -316,7 +316,7 @@ const last=LEGS.map(l=>of(l.t).at(-1)).filter(Boolean),ok=last.filter(r=>three(r
 $('sum').innerHTML=`<strong>${ok} of 4 tickets fully confirmed</strong> Last checked ${esc(full(D.at(-1).at))} IST`;LEGS.forEach(paint);all('.pax,.plot').forEach(e=>seen.size===8?0:watch?watch.observe(e):arrive(e));
 const days={},prev={};D.forEach(r=>(days[r.at.slice(0,10)]??={})[r.leg]=r);
 $('lh').innerHTML='<tr><th>Date</th>'+LEGS.map(l=>`<th>${l.a} to ${l.b}</th>`).join('')+'</tr>';
-$('log').innerHTML=Object.keys(days).sort().map(k=>`<tr><td>${day(k+'T12:00:00+05:30')}</td>`+LEGS.map(l=>{const r=days[k][l.t],L=` data-l="${l.a} to ${l.b}"`;if(!r)return`<td class="nil"${L}>–</td>`;const g=prev[l.t]==null?null:prev[l.t]-r.n,P=three(r);prev[l.t]=r.n;return`<td${L}><span>${esc(P.every(p=>/^WL /.test(p))?P.join(', ').replace(/, WL /g,', '):P.join(', '))}${g==null?'':`<span class="dl ${g>0?'up':g<0?'down':'same'}">${g>0?`up ${g}`:g<0?`down ${-g}`:'no change'}</span>`}</span></td>`;}).join('')+'</tr>').reverse().join('');};
+$('log').innerHTML=Object.keys(days).sort().map(k=>`<tr><td>${day(k+'T12:00:00+05:30')}</td>`+LEGS.map(l=>{const r=days[k][l.t],L=` data-l="${l.a} to ${l.b}"`;if(!r)return`<td class="nil"${L}>–</td>`;const g=prev[l.t]==null?null:prev[l.t]-r.n,P=three(r);prev[l.t]=r.n;return`<td${L}><span>${esc(P.every(p=>/^WL /.test(p))?P.join(', ').replace(/, WL /g,', '):P.join(', '))}${g==null?'':` <span class="dl ${g>0?'up':g<0?'down':'same'}">${g>0?`up ${g}`:g<0?`down ${-g}`:'no change'}</span>`}</span></td>`;}).join('')+'</tr>').reverse().join('');};
 let Q=null;const quota=q=>{if(q!==undefined)Q=q;const e=$('quota');e.hidden=!Q;if(!Q)return;$('sync').disabled=Q.now===0;
 const n=k=>`${k||'No'} sync${k===1?'':'s'}`,r=Q.resets?` (resets ${day(Q.resets+'T12:00:00+05:30')})`:'';
 e.textContent=`${n(Q.all)} left this month${r}`+(!Q.early||!Q.all?'':Q.now?`, ${Q.now} of them before 30 Dec`:'. Saved for the travel days, from 30 Dec.');};
