@@ -368,8 +368,8 @@ const peek=()=>{if(at===2&&!document.hidden&&!V.open&&Date.now()-gAt>(Date.now()
 setInterval(peek,5e3);document.addEventListener('visibilitychange',peek);for(const i of['padd','album','vout'])$(i).onclick=()=>{hot=Date.now()+6e5;gAt=0;if(i==='padd')store.set('trip-care','seen');};
 /* the quality tip is open until this device has been to add photos once */
 $('care').open=!store.get('trip-care');
-/* a weak signal can lose a picture, so each one is tried three times */
-const pic=(p,size)=>{const m=document.createElement('img');let n=0;m.loading='lazy';m.decoding='async';m.alt=`Trip ${film(p)?'video':'photo'}${p.by?' from '+p.by:''}`;m.onerror=()=>{if(n++<2)setTimeout(()=>{m.src=src(p,size);},n*2500);else m.parentNode?.classList.add('in');};m.src=src(p,size);return m;};
+/* a weak signal can lose a picture, so each one is tried three times. "-no" leaves out the play sign Google draws on video previews. */
+const pic=(p,want)=>{const m=document.createElement('img'),size=want+(film(p)?'-no':'');let n=0;m.loading='lazy';m.decoding='async';m.alt=`Trip ${film(p)?'video':'photo'}${p.by?' from '+p.by:''}`;m.onerror=()=>{if(n++<2)setTimeout(()=>{m.src=src(p,size);},n*2500);else m.parentNode?.classList.add('in');};m.src=src(p,size);return m;};
 const tile=(p,big)=>{const a=document.createElement('a'),m=pic(p,(big?'w1000-h1000':'w600-h600')+'-c-rw');a.href=src(p,film(p)?'m22':'w2048-h2048');a.target='_blank';a.rel='noopener';m.onload=()=>a.classList.add('in');a.append(m);
 if(film(p)){const c=document.createElement('i');c.className='clip';c.innerHTML=ico('play')+(p.clip?`${Math.floor(p.clip/60)}:${String(p.clip%60).padStart(2,'0')}`:'Video');a.append(c);}
 if(p.by){const s=document.createElement('span');s.innerHTML=av(p.by);s.append(p.by);a.append(s);}
