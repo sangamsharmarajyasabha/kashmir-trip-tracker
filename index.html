@@ -183,8 +183,8 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 
 <main>
 <section id="gate" class="gate tab" hidden><form class="panel" id="pinform">
-<div><h2>Enter the trip PIN</h2><p class="mute" style="margin-top:6px">Expenses, photos and syncing are for the group. This device will remember the PIN.</p></div>
-<label class="f">Trip PIN<input id="pin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><p class="mute" id="hint" hidden></p><button class="main" id="popen"><span>Open</span></button></form></section>
+<div><h2>Enter the trip PIN</h2><p class="mute" style="margin-top:6px">Each sync uses up some of your free ticket checks, so it needs the PIN. This device will remember it.</p></div>
+<label class="f">Trip PIN<input id="pin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><p class="mute" id="hint" hidden></p><button class="main" id="popen"><span>Sync now</span></button></form></section>
 
 <div class="loading" id="loading" role="status" hidden><i><svg class="ic" aria-hidden="true"><use href="#i-train"/></svg></i>Loading the trip…</div>
 <div class="loading" id="retry" hidden><p>The trip didn’t load.</p><button type="button" id="again">Try again</button></div>
@@ -208,22 +208,22 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 <div class="row"><button class="main" id="xsave"><span>Add expense</span></button><button type="button" id="xcancel">Cancel</button></div></form></div>
 <div class="stack"><div class="panel"><h2>Who owes whom</h2><div id="settle"></div></div>
 <div class="panel"><h2>Balances</h2><ul class="bal" id="bal"></ul><p class="mute" id="total"></p></div>
-<div class="panel"><h2>All expenses</h2><div id="xlist"></div></div></div>
+<div class="panel"><h2>All expenses</h2><div id="xlist"></div><p class="mute">Anyone with this page’s link can see and change these.</p></div></div>
 </div></section>
 
 <section id="tab-photos" class="tab" hidden>
 <form class="panel add" id="pform"><div class="lhs"><h2>Add photos</h2>
 <fieldset><legend>Your name</legend><div class="pick" id="pby"></div></fieldset>
-<div class="note"><p class="mute">Saved in the Google Drive folder “Kashmir trip photos”, resized to 2560 pixels. Keep your originals.</p><p class="mute" id="open" hidden>The trip PIN is easy to guess, so anyone with this page’s link could see these photos. Don’t add anything private.</p></div></div>
+<div class="note"><p class="mute">Saved as the exact original files in the Google Drive folder “Kashmir trip photos”. Nothing is resized or compressed.</p><p class="mute">Anyone with this page’s link can see and add photos. Originals can also show where they were taken.</p></div></div>
 <div class="rhs"><label class="drop" id="drop"><input id="pfiles" type="file" accept="image/*" multiple><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><span><b>Choose photos</b><span class="mute">Pick as many as you like at once</span></span></label>
-<ul class="thumbs" id="thumbs" hidden></ul><div class="meter" id="meter" role="progressbar" aria-label="Photos uploaded" aria-valuemin="0" hidden><i></i></div>
+<ul class="thumbs" id="thumbs" hidden></ul><div class="meter" id="meter" role="progressbar" aria-label="Photos uploaded" aria-valuemin="0" hidden><i></i></div><p class="mute" id="sent" hidden></p>
 <div class="row" id="pgo" hidden><button class="main" id="psend"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><span>Upload</span></button><button type="button" id="pclear">Clear</button></div></div></form>
 <div class="galhead"><p id="pcount"></p><div class="row"><a class="btn" id="folder" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>View all uploaded photos</a><a class="btn" id="album" target="_blank" rel="noopener" hidden>Open the Google Photos album</a></div></div>
 <div class="photos" id="plist"></div></section>
 </main>
 
 <div id="msgs" role="status"></div>
-<dialog id="viewer" aria-label="Photo viewer"><div class="strip" id="strip" tabindex="-1"></div><button type="button" class="vp" aria-label="Previous photo"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" class="vn" aria-label="Next photo"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button><button type="button" class="vx" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div class="vcap"><span id="vcap"></span><a class="btn small" id="vout" target="_blank" rel="noopener">Open in Google Drive</a></div></dialog>
+<dialog id="viewer" aria-label="Photo viewer"><div class="strip" id="strip" tabindex="-1"></div><button type="button" class="vp" aria-label="Previous photo"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" class="vn" aria-label="Next photo"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button><button type="button" class="vx" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><div class="vcap"><span id="vcap"></span><span class="row"><a class="btn small" id="vget" target="_blank" rel="noopener">Download original</a><a class="btn small" id="vout" target="_blank" rel="noopener">Open in Drive</a></span></div></dialog>
 <script src="config.js"></script>
 <script>
 {
@@ -243,8 +243,8 @@ let D=[],T=null,pin=store.get('trip-pin')||'',wantSync=false,edit=null,msgTimer;
 const say=(t,bad,undo)=>{clearTimeout(msgTimer);if(!t)return $('msgs').replaceChildren();const m=document.createElement('div'),s=document.createElement('span'),x=document.createElement('button');m.className='msg'+(bad?' bad':'');s.textContent=t;m.append(s);
 if(undo){const b=document.createElement('button');b.type='button';b.textContent='Undo';b.onclick=undo;m.append(b);}
 x.type='button';x.className='no';x.setAttribute('aria-label','Dismiss');x.innerHTML=ico('x');x.onclick=()=>say('');m.append(x);$('msgs').replaceChildren(m);if(!bad)msgTimer=setTimeout(()=>say(''),8000);};
-const call=async q=>{let r;try{r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...q,pin})})).json();}catch{throw Error('Couldn’t reach the trip backend. Check your connection and try again.');}
-if(!r.ok){if(r.code==='pin'){pin='';T=null;store.set('trip-pin',null);route();}throw Error(r.error);}return r;};
+const call=async q=>{let r;try{r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q)})).json();}catch{throw Object.assign(Error('Couldn’t reach the trip backend. Check your connection and try again.'),{net:true});}
+if(!r.ok)throw Object.assign(Error(r.error),{pin:r.code==='pin'});return r;};
 const busy=async(b,label,fn)=>{const l=b.querySelector('span')||b,t=l.textContent;b.disabled=true;l.textContent=label;try{return await fn();}catch(e){say(e.message,true);}finally{b.disabled=false;l.textContent=t;}};
 
 /* light and purple */
@@ -259,14 +259,15 @@ const TABS=['tickets','expenses','photos'];let at=-1,opening=null,failed=false;
 const route=()=>{const i=Math.max(0,TABS.indexOf(location.hash.slice(1))),priv=i>0;
 if(at>=0&&at!==i){document.body.style.setProperty('--way',i>at?1:-1);scrollTo({top:0,behavior:'instant'});}at=i;$('nav').style.setProperty('--i',i);$('hero').classList.toggle('low',priv);
 all('#nav a').forEach((a,k)=>k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-const need=(priv||wantSync)&&!pin,lost=priv&&pin&&!T;
+const need=wantSync&&!pin,lost=priv&&!T;
 $('tab-tickets').hidden=priv;$('gate').hidden=!need||!API;$('tab-expenses').hidden=i!==1||!T;$('tab-photos').hidden=i!==2||!T;$('loading').hidden=!lost||failed||!API;$('retry').hidden=!lost||!failed;
 if(!API&&priv)return say('Expenses and photos aren’t connected yet.',true);
 if(lost&&!failed)open_();if(need&&API)$('pin').focus();};
-const open_=()=>opening??=(async()=>{failed=false;try{T=await call({a:'trip'});store.set('trip-pin',pin);say('');fill();}catch(e){failed=!!pin;say(e.message,true);}finally{opening=null;route();}})();
+/* quiet: fetched ahead of time while you look at the tickets, so the other tabs open at once */
+const open_=quiet=>opening??=(async()=>{try{T=await call({a:'trip'});fill();}catch(e){if(!quiet||at>0){failed=true;say(e.message,true);}}finally{opening=null;route();}})();
 $('again').onclick=()=>{failed=false;say('');route();};
 addEventListener('hashchange',()=>{wantSync=false;failed=false;say('');route();});
-$('pinform').onsubmit=async e=>{e.preventDefault();pin=$('pin').value.trim();if(!pin)return;$('pin').value='';const s=wantSync;await busy($('popen'),'Opening…',open_);if(!s)return;wantSync=!T&&!pin;route();if(T)doSync();};
+$('pinform').onsubmit=e=>{e.preventDefault();pin=$('pin').value.trim();if(!pin)return;$('pin').value='';wantSync=false;route();doSync();};
 
 /* countdown, and each ticket's little train by the timetable */
 const mins=(a,b)=>Math.round((ist(b)-ist(a))/6e4),span=m=>[m>=60?Math.floor(m/60)+' h':'',m%60?m%60+' min':''].filter(Boolean).join(' ');
@@ -320,7 +321,7 @@ $('log').innerHTML=Object.keys(days).sort().map(k=>`<tr><td>${day(k+'T12:00:00+0
 let Q=null;const quota=q=>{if(q!==undefined)Q=q;const e=$('quota');e.hidden=!Q;if(!Q)return;$('sync').disabled=Q.now===0;
 const n=k=>`${k||'No'} sync${k===1?'':'s'}`,r=Q.resets?` (resets ${day(Q.resets+'T12:00:00+05:30')})`:'';
 e.textContent=`${n(Q.all)} left this month${r}`+(!Q.early||!Q.all?'':Q.now?`, ${Q.now} of them before 30 Dec`:'. Saved for the travel days, from 30 Dec.');};
-const doSync=()=>{ROOT.classList.add('syncing');return busy($('sync'),'Checking…',async()=>{const r=await call({a:'sync'});quota(r.quota);store.set('trip-pin',pin);tickets(r.readings);say(r.note||(r.failed?.length?`Updated ${r.checked-r.failed.length} of ${r.checked} tickets. The rest couldn’t be read, so they show their last reading.`:r.checked===4?'All four tickets updated.':`Updated the ${r.checked} tickets still to travel.`),!!r.failed?.length);}).then(()=>{ROOT.classList.remove('syncing');quota();});};
+const doSync=()=>{ROOT.classList.add('syncing');return busy($('sync'),'Checking…',async()=>{let r;try{r=await call({a:'sync',pin});}catch(e){if(e.pin){pin='';store.set('trip-pin',null);wantSync=true;route();}throw e;}quota(r.quota);store.set('trip-pin',pin);tickets(r.readings);say(r.note||(r.failed?.length?`Updated ${r.checked-r.failed.length} of ${r.checked} tickets. The rest couldn’t be read, so they show their last reading.`:r.checked===4?'All four tickets updated.':`Updated the ${r.checked} tickets still to travel.`),!!r.failed?.length);}).then(()=>{ROOT.classList.remove('syncing');quota();});};
 $('sync').onclick=()=>{if(pin)return doSync();wantSync=true;route();$('gate').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});};
 
 /* expenses */
@@ -360,39 +361,54 @@ const src=(p,w)=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(p.i
 const photos=()=>{const n=T.photos.length;$('pcount').textContent=n?`${n} photo${n===1?'':'s'}, newest first. Tap one to open it.`:'';
 if(!n){$('plist').className='empty';$('plist').innerHTML='<svg viewBox="0 0 24 32" aria-hidden="true"><use href="#crocus"/></svg><p>No photos yet. The first ones you upload show up here.</p>';return;}
 $('plist').className='photos';$('plist').replaceChildren(...T.photos.map((p,i)=>{const a=document.createElement('a'),m=document.createElement('img');a.href=link(p);a.target='_blank';a.rel='noopener';m.loading='lazy';m.decoding='async';m.alt=`Trip photo${p.by?' from '+p.by:''}`;m.onload=m.onerror=()=>a.classList.add('in');m.src=src(p,i?600:1000);a.append(m);if(p.by){const s=document.createElement('span');s.innerHTML=av(p.by);s.append(p.by);a.append(s);}a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||!$('viewer').showModal)return;e.preventDefault();view(i);};return a;}));};
-const V=$('viewer'),S=$('strip'),vi=()=>Math.round(S.scrollLeft/(S.clientWidth||1)),cap=()=>{const i=vi(),p=T?.photos[i];if(!p)return;$('vcap').textContent=`${p.by||'Photo'}${p.at?', '+day(p.at):''}. ${i+1} of ${T.photos.length}`;$('vout').href=link(p);V.querySelector('.vp').disabled=!i;V.querySelector('.vn').disabled=i===T.photos.length-1;};
-const view=i=>{S.replaceChildren(...T.photos.map(p=>{const f=document.createElement('figure'),m=document.createElement('img');m.loading='lazy';m.alt=`Trip photo${p.by?' from '+p.by:''}`;m.src=src(p,1600);f.append(m);f.onclick=e=>{if(e.target===f)V.close();};return f;}));V.showModal();S.scrollTo({left:i*S.clientWidth,behavior:'instant'});cap();};
+const V=$('viewer'),S=$('strip'),vi=()=>Math.round(S.scrollLeft/(S.clientWidth||1)),cap=()=>{const i=vi(),p=T?.photos[i];if(!p)return;$('vcap').textContent=`${p.by||'Photo'}${p.at?', '+day(p.at):''}. ${i+1} of ${T.photos.length}`;$('vout').href=link(p);$('vget').href=`https://drive.google.com/uc?export=download&id=${encodeURIComponent(p.id)}`;V.querySelector('.vp').disabled=!i;V.querySelector('.vn').disabled=i===T.photos.length-1;};
+const view=i=>{S.replaceChildren(...T.photos.map(p=>{const f=document.createElement('figure'),m=document.createElement('img');m.loading='lazy';m.alt=`Trip photo${p.by?' from '+p.by:''}`;m.src=src(p,Math.max(1600,Math.min(3200,Math.ceil(innerWidth*(devicePixelRatio||1)/400)*400)));f.append(m);f.onclick=e=>{if(e.target===f)V.close();};return f;}));V.showModal();S.scrollTo({left:i*S.clientWidth,behavior:'instant'});cap();};
 const turn=d=>S.scrollBy({left:d*S.clientWidth,behavior:calm?'auto':'smooth'});
 S.onscroll=cap;V.onclose=()=>S.replaceChildren();V.querySelector('.vx').onclick=()=>V.close();V.querySelector('.vp').onclick=()=>turn(-1);V.querySelector('.vn').onclick=()=>turn(1);V.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();turn(d);}};
-const b64=blob=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result.split(',')[1]);r.onerror=n;r.readAsDataURL(blob);});
-/* some iPhones refuse the quick decoder, so fall back to an ordinary image, which also keeps the photo upright */
+/* some iPhones refuse the quick decoder, so fall back to an ordinary image, which also keeps the preview upright */
 const pic=async f=>{try{return await createImageBitmap(f,{imageOrientation:'from-image'});}catch{const u=URL.createObjectURL(f),m=new Image();m.src=u;try{await m.decode();}finally{setTimeout(()=>URL.revokeObjectURL(u),5e3);}return m;}};
-const shrink=async f=>{try{const b=await pic(f),k=Math.min(1,2560/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close?.();const o=await new Promise(y=>c.toBlob(y,'image/jpeg',.86));if(o)return{blob:o,type:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg'};}catch{}
-const t=f.type||(/\.hei[cf]$/i.test(f.name)?'image/heic':'');if(f.size>10485760)throw Error(`${f.name} is over 10 MB and couldn’t be resized.`);return{blob:f,type:t,name:f.name};};
+/* The exact file goes from here straight to Google Drive. Nothing is resized or saved again. If the connection drops, it carries on from where Drive says it stopped. */
+const MB=1048576,kind=f=>f.type||({heic:'image/heic',heif:'image/heif',avif:'image/avif',dng:'image/x-adobe-dng',tif:'image/tiff',tiff:'image/tiff'})[f.name.split('.').pop().toLowerCase()]||'';
+const pause=async n=>{await new Promise(r=>setTimeout(r,Math.min(2**n,30)*500));if(!navigator.onLine)await new Promise(r=>{addEventListener('online',r,{once:true});setTimeout(r,6e4);});};
+const keep=async fn=>{for(let n=1;;n++)try{return await fn();}catch(e){if(!e.net||n>6)throw e;await pause(n);}};
+const put=(url,body,range,on)=>new Promise((y,n)=>{const x=new XMLHttpRequest();x.open('PUT',url);if(range)x.setRequestHeader('Content-Range',range);if(on)x.upload.onprogress=e=>on(e.loaded);x.onload=()=>y(x);x.onerror=()=>n(Error('net'));x.send(body);});
+const straight=async(f,url,on)=>{let from=0,reached=false;for(let n=1;;n++){let x=null;
+try{x=await put(url,from?f.slice(from,f.size,f.type):f,from?`bytes ${from}-${f.size-1}/${f.size}`:'',k=>on(Math.min(f.size,from+k)));reached=true;}catch{}
+if(x&&x.status<300)return JSON.parse(x.responseText);
+if(x&&x.status<500&&![308,408,429].includes(x.status)&&!(from&&[400,416].includes(x.status)))throw Error(`Google Drive refused it (${x.status}).`);
+if(!reached&&n>2&&navigator.onLine)throw Object.assign(Error('Couldn’t reach Google Drive.'),{blocked:true});
+if(n>7)throw Error('The connection kept dropping.');
+await pause(n);try{const q=await put(url,null,`bytes */${f.size}`);reached=true;if(q.status<300)return JSON.parse(q.responseText);const r=/(\d+)$/.exec(q.getResponseHeader('Range')||''),now=r?+r[1]+1:0;if(now>from)n=1;from=now;on(from);}catch{}}};
+const b64=blob=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result.split(',')[1]);r.onerror=n;r.readAsDataURL(blob);});
+const send=async(f,by,on)=>{const type=kind(f),q={by,name:f.name,type};if(!/^image\/(?!svg)/.test(type))throw Object.assign(Error(`${f.name} isn’t a photo.`),{never:true});if(f.size>100*MB)throw Object.assign(Error(`${f.name} is over 100 MB.`),{never:true});
+const{url}=await keep(()=>call({a:'startPhoto',size:f.size,...q}));
+try{const r=await straight(f,url,on);if(Number(r.size)!==f.size)throw Error('Google Drive received a different size.');}catch(e){if(!e.blocked||f.size>30*MB)throw e;const data=await b64(f);await keep(()=>call({a:'addPhoto',data,...q}));}on(f.size);};
 /* previews are made one at a time so a big batch doesn't fill a phone's memory */
 let sending=false,turnNo=0;const MOST=23;addEventListener('beforeunload',e=>{if(sending)e.preventDefault();});
-const chosen=async()=>{const fs=[...$('pfiles').files],n=fs.length,my=++turnNo;$('pgo').hidden=$('thumbs').hidden=!n;$('meter').hidden=true;$('psend').querySelector('span').textContent=`Upload ${n} photo${n===1?'':'s'}`;
+const chosen=async()=>{const fs=[...$('pfiles').files],n=fs.length,my=++turnNo;$('pgo').hidden=$('thumbs').hidden=!n;$('meter').hidden=$('sent').hidden=true;$('psend').querySelector('span').textContent=`Upload ${n} photo${n===1?'':'s'}`;
 $('thumbs').replaceChildren(...fs.slice(0,MOST).map((f,i)=>{const l=document.createElement('li');l.title=f.name;l.style.animationDelay=Math.min(i,12)*30+'ms';return l;}));if(n>MOST){const l=document.createElement('li');l.className='more';l.textContent='+'+(n-MOST);$('thumbs').append(l);}
 for(const[i,f]of fs.slice(0,MOST).entries()){try{const b=await pic(f),c=document.createElement('canvas'),q=Math.min(b.width,b.height);c.width=c.height=160;c.style.cssText='width:100%;height:100%;display:block';c.getContext('2d').drawImage(b,(b.width-q)/2,(b.height-q)/2,q,q,0,0,160,160);b.close?.();if(my!==turnNo)return;$('thumbs').children[i]?.append(c);}catch{if(my!==turnNo)return;}}};
 $('pfiles').onchange=chosen;$('pclear').onclick=()=>{$('pfiles').value='';chosen();};
 const dz=$('drop');dz.ondragover=e=>{e.preventDefault();dz.classList.add('over');};dz.ondragleave=()=>dz.classList.remove('over');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');if(sending)return;const t=new DataTransfer();[...e.dataTransfer.files].filter(f=>/^image\//.test(f.type)||/\.hei[cf]$/i.test(f.name)).forEach(f=>t.items.add(f));if(!t.files.length)return say('Only photos can be added.',true);$('pfiles').files=t.files;chosen();};
-/* one picture is resized at a time, up to three are sent at once */
-$('pform').onsubmit=e=>{e.preventDefault();const fs=[...$('pfiles').files],by=val('pby');if(!fs.length)return say('Choose photos first.',true);turnNo++;sending=true;store.set('trip-me',by);$('pfiles').disabled=true;$('pclear').disabled=true;$('meter').hidden=false;$('meter').setAttribute('aria-valuemax',fs.length);
-busy($('psend'),'Uploading…',async()=>{let done=0;const bad=[],going=new Set(),mark=(i,c)=>{if(i<MOST)$('thumbs').children[i].className=c;},step=()=>{const k=done+bad.length;$('psend').querySelector('span').textContent=`Uploading… ${k} of ${fs.length} done`;$('meter').setAttribute('aria-valuenow',k);$('meter').firstChild.style.setProperty('--v',k/fs.length);};step();
-for(const[i,f]of fs.entries()){if(!pin)break;mark(i,'going');let s;try{s=await shrink(f);}catch(x){bad.push([f.name,x.message]);mark(i,'bad');step();continue;}
-while(going.size>=3)await Promise.race(going);
-const job=(async()=>{try{await call({a:'addPhoto',by,name:s.name,type:s.type,data:await b64(s.blob)});done++;mark(i,'done');}catch(x){bad.push([f.name,x.message]);mark(i,'bad');}step();})().finally(()=>going.delete(job));going.add(job);}
-await Promise.all(going);if(done&&pin){T.photos=(await call({a:'photos'})).photos;photos();}
-say(bad.length?`Uploaded ${done} of ${fs.length}. Not uploaded: ${bad.slice(0,5).map(x=>x[0]).join(', ')}${bad.length>5?` and ${bad.length-5} more`:''}. ${bad[0][1]}`:`Uploaded ${done} photo${done===1?'':'s'}.`,bad.length>0);}).finally(()=>{sending=false;$('pfiles').disabled=false;$('pclear').disabled=false;$('pfiles').value='';$('meter').firstChild.style.setProperty('--v',0);chosen();});};
+/* three at a time; the screen stays awake so a phone doesn't stop halfway */
+$('pform').onsubmit=e=>{e.preventDefault();const fs=[...$('pfiles').files],by=val('pby');if(!fs.length)return say('Choose photos first.',true);turnNo++;sending=true;store.set('trip-me',by);$('pfiles').disabled=$('pclear').disabled=true;$('meter').hidden=$('sent').hidden=false;$('meter').setAttribute('aria-valuemax',fs.length);
+const again=[],got=fs.map(()=>0),all_=fs.reduce((t,f)=>t+f.size,0)||1,mb=n=>(n/MB).toFixed(n<10*MB?1:0);let awake;const wake=async()=>{try{if(sending&&!document.hidden)awake=await navigator.wakeLock?.request('screen');}catch{}};wake();document.addEventListener('visibilitychange',wake);
+busy($('psend'),'Uploading…',async()=>{let done=0;const bad=[],going=new Set(),mark=(i,c)=>{if(i<MOST)$('thumbs').children[i].className=c;};
+const bar=()=>{const n=got.reduce((t,x)=>t+x,0);$('meter').firstChild.style.setProperty('--v',n/all_);$('sent').textContent=`${mb(n)} of ${mb(all_)} MB sent. Keep this page open.`;},step=()=>{const k=done+bad.length;$('psend').querySelector('span').textContent=`Uploading… ${k} of ${fs.length} done`;$('meter').setAttribute('aria-valuenow',k);bar();};step();
+for(const[i,f]of fs.entries()){while(going.size>=3)await Promise.race(going);mark(i,'going');
+const job=send(f,by,n=>{got[i]=n;bar();}).then(()=>{done++;mark(i,'done');},x=>{got[i]=0;bad.push([f.name,x.message]);if(!x.never)again.push(f);mark(i,'bad');}).finally(()=>{going.delete(job);step();});going.add(job);}
+await Promise.all(going);if(done)try{T.photos=(await keep(()=>call({a:'photos'}))).photos;photos();}catch{}
+say(bad.length?`Uploaded ${done} of ${fs.length}. Not uploaded: ${bad.slice(0,5).map(x=>x[0]).join(', ')}${bad.length>5?` and ${bad.length-5} more`:''}. ${bad[0][1]}${again.length?' Press Upload to try again.':''}`:`Uploaded ${done} original photo${done===1?'':'s'}.`,bad.length>0);
+}).finally(()=>{sending=false;document.removeEventListener('visibilitychange',wake);awake?.release?.().catch(()=>{});$('pfiles').disabled=$('pclear').disabled=false;$('meter').firstChild.style.setProperty('--v',0);const t=new DataTransfer();again.forEach(f=>t.items.add(f));$('pfiles').files=t.files;chosen();});};
 
-const fill=()=>{$('open').hidden=!T.open;const pick=n=>T.members.map(m=>`<label><input type="radio" name="${n}" value="${esc(m)}"><span class="chip">${av(m)}${esc(m)}</span></label>`).join('');$('paidby').innerHTML=pick('paidby');$('pby').innerHTML=pick('pby');tick('pby',me());
+const fill=()=>{const pick=n=>T.members.map(m=>`<label><input type="radio" name="${n}" value="${esc(m)}"><span class="chip">${av(m)}${esc(m)}</span></label>`).join('');$('paidby').innerHTML=pick('paidby');$('pby').innerHTML=pick('pby');tick('pby',me());
 $('who').innerHTML=T.members.map(m=>`<div><label><input type="checkbox" value="${esc(m)}" checked><span class="chip">${av(m)}${esc(m)}</span></label><input data-n="${esc(m)}" inputmode="decimal" aria-label="${esc(m)}’s share in rupees"></div>`).join('');
 $('folder').hidden=!/^https:\/\/drive\.google\.com\/drive\/folders\/[\w-]+$/.test(T.folder);if(!$('folder').hidden)$('folder').href=T.folder;
 $('album').hidden=!/^https:\/\/(photos\.app\.goo\.gl|photos\.google\.com)\//.test(T.album);if(!$('album').hidden)$('album').href=T.album;reset();money();photos();};
 
 const load=u=>fetch(u).then(r=>r.ok?r.json():[]).then(j=>Array.isArray(j)?j:j.readings||[]).catch(()=>[]);
 load('data.json?'+Date.now()).then(r=>{tickets(r);if(!D.length)$('sum').textContent='The readings didn’t load. Please refresh the page.';});
-if(API)fetch(API).then(r=>r.json()).then(j=>{$('sync').hidden=!j.sync;quota(j.quota||null);$('hint').hidden=!j.hint;$('hint').textContent=j.hint?'Hint: '+j.hint:'';tickets(j.readings||[]);}).catch(()=>{});
+if(API)fetch(API).then(r=>r.json()).then(j=>{$('sync').hidden=!j.sync;quota(j.quota||null);$('hint').hidden=!j.hint;$('hint').textContent=j.hint?'Hint: '+j.hint:'';tickets(j.readings||[]);open_(true);}).catch(()=>{});
 document.addEventListener('touchstart',()=>{},{passive:true});clock();setInterval(clock,3e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)clock();});
 route();requestAnimationFrame(()=>requestAnimationFrame(()=>ROOT.classList.add('ready')));
 }
