@@ -1,39 +1,156 @@
 <!DOCTYPE html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Kashmir trip waitlist tracker</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Kashmir trip</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--panel:light-dark(#e3ecf0,#1a272e);--ink:light-dark(#121212,#eef3f5);--mute:light-dark(#4a5a63,#a9b8c0);--line:light-dark(#b9c8d0,#35464f);--blue:light-dark(#23607d,#7cc0df);--good:light-dark(#176b3a,#74d39c);--bad:light-dark(#b8200d,#ff8f80)}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1160px;margin:auto;padding:32px 16px 48px}h1{font:600 clamp(30px,6vw,44px)/1.05 Georgia,serif;margin:0 0 10px}h2{font-size:20px;line-height:1.25;margin:0}p{margin:0}
-.mute{color:var(--mute);font-size:14px}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:28px 0 36px}
-.card{background:var(--panel);padding:20px;border-radius:8px;display:grid;gap:12px;align-content:start}.move{font-weight:600}
-table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}.card td:last-child{text-align:right;color:var(--mute);padding-right:0}.card td:nth-child(2){font-weight:600}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--panel:light-dark(#e3ecf0,#1a272e);--ink:light-dark(#121212,#eef3f5);--mute:light-dark(#4a5a63,#a9b8c0);--line:light-dark(#b9c8d0,#35464f);--blue:light-dark(#23607d,#7cc0df);--on:light-dark(#fff,#10191e);--good:light-dark(#176b3a,#74d39c);--bad:light-dark(#b8200d,#ff8f80)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:28px 16px 56px}h1{font:600 clamp(30px,6vw,44px)/1.05 Georgia,serif;margin:0}h2{font-size:20px;line-height:1.25;margin:0}p{margin:0}.mute{color:var(--mute);font-size:14px}
+nav{display:flex;gap:4px;margin:20px 0 24px;border-bottom:1px solid var(--line)}nav a{padding:10px 14px;min-height:44px;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}nav a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--blue)}
+button,input,select{font:inherit;min-height:44px;border-radius:6px;border:1px solid var(--line);padding:8px 14px;background:var(--bg);color:var(--ink)}input,select{width:100%}button{cursor:pointer}button.main{background:var(--blue);color:var(--on);border-color:var(--blue);font-weight:600}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--blue)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.card{background:var(--panel);padding:20px;border-radius:8px;display:grid;gap:12px;align-content:start}
+.grid{display:grid;gap:16px;margin:20px 0 32px}.move{font-weight:600}.stack{display:grid;gap:20px}label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}.pax td{white-space:nowrap}.pax td:last-child{text-align:right;color:var(--mute);padding-right:0}.pax td:nth-child(2){font-weight:600}
 .scroll{overflow-x:auto;margin:10px 0 24px}.scroll table{min-width:720px}svg{display:block;width:100%;height:150px}svg text{font-size:13px;fill:var(--mute)}
-@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}.card td{white-space:nowrap}</style></head><body><main>
-<h1>Kashmir trip waitlist tracker</h1><p id="sum">Loading the latest readings…</p>
-<section class="grid" id="cards"></section>
+.msg{padding:12px 14px;border-radius:6px;background:var(--panel);margin-bottom:16px}.msg.bad{color:var(--bad)}
+.fields{display:grid;gap:12px}.who{display:grid;gap:8px}.who>div{display:grid;grid-template-columns:20px 1fr 130px;gap:10px;align-items:center}.who label{display:block;color:var(--ink);font-size:16px}
+.exp{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}.exp b{overflow-wrap:anywhere}.exp .act{display:flex;gap:8px;grid-column:1/-1}.exp button{min-height:44px;padding:4px 12px;font-size:14px}
+.pay{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:8px;margin-top:16px}.photos a{display:block;aspect-ratio:1;background:var(--panel);border-radius:6px;overflow:hidden;position:relative}.photos img{width:100%;height:100%;object-fit:cover;display:block}.photos span{position:absolute;left:0;bottom:0;padding:2px 8px;font-size:13px;background:#000b;color:#fff}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+@media(min-width:860px){.split{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}}
+</style></head><body><main>
+<h1>Kashmir trip</h1>
+<nav aria-label="Sections"><a href="#tickets">Tickets</a><a href="#expenses">Expenses</a><a href="#photos">Photos</a></nav>
+<div id="msg" class="msg" role="status" hidden></div>
+
+<section id="tab-tickets" hidden>
+<div class="bar"><p id="sum">Loading the latest readings…</p><button id="sync" class="main" hidden>Sync now</button></div>
+<div class="grid" id="cards"></div>
 <h2>Date-wise log</h2><p class="mute">Last reading of each day for all three passengers. “Up” is places gained since that ticket’s previous day.</p>
 <div class="scroll"><table><thead id="lh"></thead><tbody id="log"></tbody></table></div>
-<p class="mute">Each ticket’s first reading is the status printed on it, dated to its booking day. Later readings are from ConfirmTkt or RailYatri. Chances are that site’s own predictions: ConfirmTkt gives a percentage and counts RAC as confirmed, and RailYatri gives a word. Charts follow Anil’s position; 0 means RAC or confirmed. This page is updated by hand, so check the time above.</p>
-</main><script>
+<p class="mute">Each ticket’s first reading is the status printed on it, dated to its booking day. Later readings are from ConfirmTkt, RailYatri or a PNR service on RapidAPI, none of them run by Indian Railways. Chances are ConfirmTkt’s or RailYatri’s own predictions. Charts follow Anil’s position; 0 means RAC or confirmed. Check the official status before you travel.</p>
+</section>
+
+<section id="gate" hidden><form class="card" id="pinform" style="max-width:420px">
+<h2>Enter the trip PIN</h2><p class="mute">Expenses, photos and syncing are only for the group. Ask Sangam for the PIN. This device will remember it.</p>
+<label>Trip PIN<input id="pin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><button class="main">Open</button></form></section>
+
+<section id="tab-expenses" hidden><div class="split">
+<form class="card" id="xform"><h2 id="xtitle">Add an expense</h2>
+<label>What was it for?<input id="what" maxlength="80" required placeholder="Hotel in Srinagar"></label>
+<div class="row2 fields"><label>Amount (₹)<input id="amount" inputmode="decimal" required placeholder="0.00"></label><label>Date<input id="date" type="date" required></label></div>
+<label>Paid by<select id="paidby"></select></label>
+<label>Split<select id="mode"><option value="equal">Equally between those ticked</option><option value="exact">Exact amounts</option></select></label>
+<div class="who" id="who"></div><p class="mute" id="left"></p>
+<div class="bar" style="justify-content:start"><button class="main" id="xsave">Add expense</button><button type="button" id="xcancel" hidden>Cancel</button></div></form>
+<div class="stack"><div class="card"><h2>Who owes whom</h2><div id="settle"></div></div>
+<div class="card"><h2>Balances</h2><table class="pax"><tbody id="bal"></tbody></table><p class="mute" id="total"></p></div>
+<div><h2>All expenses</h2><div id="xlist"></div></div></div>
+</div></section>
+
+<section id="tab-photos" hidden>
+<form class="card" id="pform" style="max-width:560px"><h2>Add photos</h2>
+<div class="row2 fields"><label>Your name<select id="pby"></select></label><label>Photos<input id="pfiles" type="file" accept="image/*" multiple required></label></div>
+<p class="mute">Copies are resized to 2560 pixels and saved in the trip’s Google Drive folder. Keep your originals.</p>
+<div class="bar" style="justify-content:start"><button class="main" id="psend">Upload</button><a class="btn" id="album" target="_blank" rel="noopener" hidden>Open the Google Photos album</a></div></form>
+<p class="mute" id="pcount" style="margin-top:20px"></p><div class="photos" id="plist"></div></section>
+</main>
+<script src="config.js"></script>
+<script>
 {
+const API=window.TRIP_API||'';
 const LEGS=[['22439','New Delhi → Katra','Thu 31 Dec, 06:00 – 14:20','5329'],['26403','Katra → Srinagar','Thu 31 Dec, 14:55 – 18:05','5485'],['26404','Srinagar → Katra','Sun 3 Jan, 08:00 – 11:05','3171'],['22440','Katra → New Delhi','Sun 3 Jan, 14:55 – 23:10','6656']];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const F=o=>new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',...o}),day=s=>F({day:'numeric',month:'short'}).format(new Date(s)),full=s=>F({day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(s));
-let D=[];
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
+const rs=p=>'₹'+(p/100).toLocaleString('en-IN',{minimumFractionDigits:p%100?2:0,maximumFractionDigits:2});
+const store={get(k){try{return localStorage.getItem(k);}catch{return null;}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch{}}};
+let D=[],T=null,pin=store.get('trip-pin')||'',wantSync=false,edit=null,msgTimer;
+const say=(t,bad,undo)=>{const m=$('msg');clearTimeout(msgTimer);m.hidden=!t;m.className='msg'+(bad?' bad':'');m.textContent=t||'';if(undo){const b=document.createElement('button');b.textContent='Undo';b.style.marginLeft='12px';b.onclick=undo;m.append(b);}if(t&&!bad)msgTimer=setTimeout(()=>say(''),8000);};
+const call=async q=>{let r;try{r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...q,pin})})).json();}catch{throw Error('Couldn’t reach the trip backend. Check your connection and try again.');}
+if(!r.ok){if(r.code==='pin'){pin='';T=null;store.set('trip-pin',null);route();}throw Error(r.error);}return r;};
+const busy=async(b,label,fn)=>{const t=b.textContent;b.disabled=true;b.textContent=label;try{return await fn();}catch(e){say(e.message,true);}finally{b.disabled=false;b.textContent=t;}};
+
+/* sections */
+const route=()=>{const h=['tickets','expenses','photos'].includes(location.hash.slice(1))?location.hash.slice(1):'tickets',priv=h!=='tickets';
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const need=(priv||wantSync)&&!pin;
+$('tab-tickets').hidden=h!=='tickets';$('gate').hidden=!need||!API;
+$('tab-expenses').hidden=h!=='expenses'||!T;$('tab-photos').hidden=h!=='photos'||!T;
+if(!API&&priv)return say('Expenses and photos aren’t connected yet.',true);
+if(priv&&pin&&!T)open_();if(h==='tickets')chartAll();if(need&&API)$('pin').focus();};
+let opening=null;
+const open_=()=>opening??=(async()=>{say('Loading…');try{T=await call({a:'trip'});store.set('trip-pin',pin);say('');fill();}catch(e){say(e.message,true);}finally{opening=null;route();}})();
+addEventListener('hashchange',()=>{wantSync=false;say('');route();});
+$('pinform').onsubmit=async e=>{e.preventDefault();pin=$('pin').value.trim();if(!pin)return;$('pin').value='';const s=wantSync;wantSync=false;await open_();if(s&&T)doSync();};
+
+/* tickets */
 const chart=(el,rows)=>{const w=el.clientWidth||300,h=150,ts=D.map(r=>+new Date(r.at)),a=Math.min(...ts),b=Math.max(...ts),mx=Math.max(...D.map(r=>r.n),1);
 const x=r=>26+(new Date(r.at)-a)/((b-a)||1)*(w-52),y=r=>126-r.n/mx*102,f=rows[0],l=rows.at(-1);
 el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.setAttribute('aria-label',`Waitlist position from ${f.n} on ${day(f.at)} to ${l.n} on ${day(l.at)}`);
-el.innerHTML=`<path d="M26 126H${w-26}" stroke="var(--line)"/><polyline points="${rows.map(r=>x(r)+','+y(r))}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`+rows.map(r=>`<circle cx="${x(r)}" cy="${y(r)}" r="4" fill="var(--blue)"><title>${esc(full(r.at)+': '+[r.p1,r.p2,r.p3].join(', '))}</title></circle>`).join('')+(x(l)-x(f)<40?[l]:[f,l]).map(r=>`<text x="${x(r)}" y="${y(r)-9}" text-anchor="middle">${esc(r.n)}</text>`).join('')+`<text x="26" y="145">${day(a)}</text><text x="${w-26}" y="145" text-anchor="end">${day(b)}</text>`;};
-const draw=()=>document.querySelectorAll('svg[data-t]').forEach(e=>{const r=D.filter(d=>d.leg===e.dataset.t);if(r.length)chart(e,r);});
-fetch('data.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{D=d.sort((a,b)=>new Date(a.at)-new Date(b.at));
+el.innerHTML=`<path d="M26 126H${w-26}" stroke="var(--line)"/><polyline points="${rows.map(r=>x(r)+','+y(r))}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`+rows.map(r=>`<circle cx="${x(r)}" cy="${y(r)}" r="3.5" fill="var(--blue)"><title>${esc(full(r.at)+': '+[r.p1,r.p2,r.p3].join(', '))}</title></circle>`).join('')+(x(l)-x(f)<40?[l]:[f,l]).map(r=>`<text x="${x(r)}" y="${y(r)-9}" text-anchor="middle">${esc(r.n)}</text>`).join('')+`<text x="26" y="145">${day(a)}</text><text x="${w-26}" y="145" text-anchor="end">${day(b)}</text>`;};
+const chartAll=()=>document.querySelectorAll('svg[data-t]').forEach(e=>{const r=D.filter(d=>d.leg===e.dataset.t);if(r.length)chart(e,r);});
+const tickets=add=>{const m=new Map(D.concat(add).map(r=>[r.leg+r.at,r]));D=[...m.values()].sort((a,b)=>new Date(a.at)-new Date(b.at));if(!D.length)return;
 const last=LEGS.map(([t])=>D.filter(r=>r.leg===t).at(-1)).filter(Boolean),ok=last.filter(r=>[r.p1,r.p2,r.p3].every(p=>/^CNF/.test(p))).length;
 $('sum').textContent=`${ok} of 4 tickets fully confirmed. Last checked ${full(D.at(-1).at)} IST.`;
-$('cards').innerHTML=LEGS.map(([t,r,w,p])=>{const R=D.filter(q=>q.leg===t),f=R[0],l=R.at(-1);if(!l)return'';const g=f.n-l.n;
-return `<article class="card"><div><h2>${r}</h2><p class="mute">${w}<br>Train ${t} · PNR ending ${p}</p></div><p class="move" style="color:var(--${g<0?'bad':'good'})">${g<0?'Down':'Up'} ${Math.abs(g)} place${Math.abs(g)===1?'':'s'} since ${day(f.at)}</p><table>${['Anil','Deepak','Sangam'].map((n,i)=>`<tr><td>${n}</td><td>${esc(l['p'+(i+1)])}</td><td>${l['c'+(i+1)]==null?'':esc(l['c'+(i+1)])+(typeof l['c'+(i+1)]==='number'?'%':'')+' chance'}</td></tr>`).join('')}</table><svg data-t="${t}" role="img"></svg></article>`;}).join('');
+$('cards').innerHTML=LEGS.map(([t,r,w,p])=>{const R=D.filter(q=>q.leg===t),f=R[0],l=R.at(-1);if(!l)return'';const g=f.n-l.n,old=l.at!==D.at(-1).at?`<br>Last read ${esc(full(l.at))}`:'';
+return `<article class="card"><div><h2>${r}</h2><p class="mute">${w}<br>Train ${t} · PNR ending ${p}${old}</p></div><p class="move" style="color:var(--${g<0?'bad':'good'})">${l.n?`${g<0?'Down':'Up'} ${Math.abs(g)} place${Math.abs(g)===1?'':'s'} since ${day(f.at)}`:/^WL/.test(l.p3)||/^WL/.test(l.p2)?'Partly off the waitlist':[l.p1,l.p2,l.p3].every(p=>/^CNF/.test(p))?'Confirmed for all three':[l.p1,l.p2,l.p3].includes('CAN')?'Cancelled':'Off the waitlist'}</p><table class="pax">${['Anil','Deepak','Sangam'].map((n,i)=>{const c=l['c'+(i+1)];return `<tr><td>${n}</td><td>${esc(l['p'+(i+1)])}</td><td>${c==null?'':esc(c)+(typeof c==='number'?'%':'')+' chance'}</td></tr>`;}).join('')}</table><svg data-t="${t}" role="img"></svg></article>`;}).join('');
 const days={},prev={};D.forEach(r=>(days[r.at.slice(0,10)]??={})[r.leg]=r);
 $('lh').innerHTML='<tr><th>Date</th>'+LEGS.map(l=>`<th>${l[1]}</th>`).join('')+'</tr>';
-$('log').innerHTML=Object.keys(days).sort().map(k=>`<tr><td>${day(k+'T12:00:00+05:30')}</td>`+LEGS.map(([t])=>{const r=days[k][t];if(!r)return'<td>–</td>';const g=prev[t]==null?null:prev[t]-r.n;prev[t]=r.n;return`<td>${esc([r.p1,r.p2,r.p3].join(', ').replace(/, WL /g,', '))}${g==null?'':g>0?` (up ${g})`:g<0?` (down ${-g})`:' (no change)'}</td>`;}).join('')+'</tr>').reverse().join('');
-draw();addEventListener('resize',draw);}).catch(()=>{$('sum').textContent='The readings didn’t load. Please refresh the page.';});
+$('log').innerHTML=Object.keys(days).sort().map(k=>`<tr><td>${day(k+'T12:00:00+05:30')}</td>`+LEGS.map(([t])=>{const r=days[k][t];if(!r)return'<td>–</td>';const g=prev[t]==null?null:prev[t]-r.n;prev[t]=r.n;return`<td>${esc([r.p1,r.p2,r.p3].every(p=>/^WL /.test(p))?[r.p1,r.p2,r.p3].join(', ').replace(/, WL /g,', '):[r.p1,r.p2,r.p3].join(', '))}${g==null?'':g>0?` (up ${g})`:g<0?` (down ${-g})`:' (no change)'}</td>`;}).join('')+'</tr>').reverse().join('');chartAll();};
+const doSync=()=>busy($('sync'),'Checking…',async()=>{const r=await call({a:'sync'});store.set('trip-pin',pin);tickets(r.readings);say(r.note||(r.failed?.length?`Updated ${4-r.failed.length} of 4 tickets. The rest couldn’t be read, so they show their last reading.`:'All four tickets updated.'),!!r.failed?.length);});
+$('sync').onclick=()=>{if(pin)return doSync();wantSync=true;route();};
+addEventListener('resize',chartAll);
+
+/* expenses */
+const paise=s=>{const m=/^(\d{1,8})(?:\.(\d{1,2}))?$/.exec(String(s).replace(/[,\s₹]/g,''));return m?+m[1]*100+ +(m[2]||'').padEnd(2,'0'):null;};
+const equal=(total,names)=>{const q=Math.floor(total/names.length),x=total%names.length;return Object.fromEntries(names.map((n,i)=>[n,q+(i<x?1:0)]));};
+const balances=()=>{const b=Object.fromEntries(T.members.map(m=>[m,0]));T.expenses.forEach(e=>{b[e.paidBy]+=e.amount;for(const n in e.split)b[n]-=e.split[n];});return b;};
+const payments=b=>{const c=Object.entries(b).filter(x=>x[1]>0).map(x=>[...x]).sort((a,z)=>z[1]-a[1]),d=Object.entries(b).filter(x=>x[1]<0).map(x=>[x[0],-x[1]]).sort((a,z)=>z[1]-a[1]),out=[];
+while(c.length&&d.length){const v=Math.min(c[0][1],d[0][1]);out.push([d[0][0],c[0][0],v]);if(!(c[0][1]-=v))c.shift();if(!(d[0][1]-=v))d.shift();}return out;};
+const id=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const readForm=()=>{const total=paise($('amount').value),exact=$('mode').value==='exact',on=[...document.querySelectorAll('#who input[type=checkbox]')].filter(c=>c.checked).map(c=>c.value);
+if(!total||!on.length)return{total,split:null,why:total?'Tick at least one person.':''};
+if(!exact)return{total,split:equal(total,on)};
+const s={};for(const n of on){const v=paise(document.querySelector(`#who input[data-n="${n}"]`).value||'0');if(v==null)return{total,split:null,why:`${n}’s amount isn’t a valid number.`};s[n]=v;}
+const d=total-Object.values(s).reduce((a,v)=>a+v,0);return{total,split:d?null:s,why:d?(d>0?rs(d)+' still to assign.':rs(-d)+' too much assigned.'):''};};
+const upd=()=>{const ex=$('mode').value==='exact',r=readForm();document.querySelectorAll('#who input[data-n]').forEach(i=>{const on=i.closest('div').querySelector('[type=checkbox]').checked;i.disabled=!ex||!on;if(!ex)i.value=r.split&&on&&r.split[i.dataset.n]!=null?(r.split[i.dataset.n]/100).toFixed(2):'';});$('left').textContent=r.why||'';};
+const reset=e=>{edit=e||null;$('xtitle').textContent=e?'Change expense':'Add an expense';$('xsave').textContent=e?'Save changes':'Add expense';$('xcancel').hidden=!e;$('what').value=e?e.what:'';$('amount').value=e?(e.amount/100).toFixed(2):'';$('date').value=e?e.date:today();if(e)$('paidby').value=e.paidBy;$('mode').value=e?'exact':'equal';
+document.querySelectorAll('#who>div').forEach(d=>{const c=d.querySelector('[type=checkbox]'),i=d.querySelector('[data-n]');c.checked=!e||c.value in e.split;i.value=e&&e.split[c.value]!=null?(e.split[c.value]/100).toFixed(2):'';});upd();};
+const money=()=>{const b=balances(),p=payments(b),real=T.expenses.filter(e=>!e.settle);
+$('settle').innerHTML=p.length?p.map(([a,c,v],i)=>`<div class="pay"><span><b>${esc(a)}</b> pays <b>${esc(c)}</b> ${rs(v)}</span><button data-i="${i}">Mark paid</button></div>`).join(''):`<p>${real.length?'Everyone is settled up.':'Add an expense to see who owes whom.'}</p>`;
+$('settle').querySelectorAll('button').forEach(x=>x.onclick=()=>{const[a,c,v]=p[x.dataset.i];busy(x,'Saving…',async()=>{const eid=id();T.expenses=(await call({a:'saveExpense',expense:{id:eid,date:today(),what:`${a} paid ${c} back`,amount:v,paidBy:a,split:{[c]:v},settle:true}})).expenses;money();say(`Recorded ${a}’s ${rs(v)} to ${c}.`,false,()=>remove(eid));});});
+$('bal').innerHTML=T.members.map(m=>`<tr><td>${esc(m)}</td><td style="color:var(--${b[m]<0?'bad':'good'})">${b[m]>0?'gets back '+rs(b[m]):b[m]<0?'owes '+rs(-b[m]):'settled'}</td><td>paid ${rs(real.filter(e=>e.paidBy===m).reduce((s,e)=>s+e.amount,0))}</td></tr>`).join('');
+$('total').textContent=`Trip total ${rs(real.reduce((s,e)=>s+e.amount,0))}, not counting repayments.`;
+const L=[...T.expenses].sort((x,y)=>y.date.localeCompare(x.date));
+$('xlist').innerHTML=L.length?L.map(e=>`<div class="exp" data-id="${esc(e.id)}"><b>${esc(e.what)}</b><b>${rs(e.amount)}</b><span class="mute">${day(e.date+'T12:00:00+05:30')} · ${e.settle?'Repayment':esc(e.paidBy)+' paid · '+Object.keys(e.split).map(n=>esc(n)+' '+rs(e.split[n])).join(', ')}</span><div class="act">${e.settle?'':'<button data-act="edit">Change</button>'}<button data-act="del">Delete</button></div></div>`).join(''):'<p class="mute">Nothing yet.</p>';};
+const remove=async eid=>{try{T.expenses=(await call({a:'deleteExpense',id:eid})).expenses;if(edit?.id===eid)reset();money();say('Deleted.',false,async()=>{try{T.expenses=(await call({a:'restoreExpense',id:eid})).expenses;money();say('Restored.');}catch(e){say(e.message,true);}});}catch(e){say(e.message,true);}};
+$('xlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=T.expenses.find(q=>q.id===b.closest('.exp').dataset.id);if(b.dataset.act==='edit'){reset(x);$('xform').scrollIntoView({block:'start'});$('what').focus();}else busy(b,'Deleting…',()=>remove(x.id));};
+$('xform').oninput=upd;$('xcancel').onclick=()=>reset();
+$('xform').onsubmit=e=>{e.preventDefault();const r=readForm();if(!r.total)return say('Enter an amount above zero, with up to two decimals.',true);if(!r.split)return say(r.why,true);const x={id:edit?.id||id(),date:$('date').value,what:$('what').value.trim(),amount:r.total,paidBy:$('paidby').value,split:r.split};if(!x.what)return say('Say what the expense was for.',true);
+busy($('xsave'),'Saving…',async()=>{T.expenses=(await call({a:'saveExpense',expense:x})).expenses;return true;}).then(ok=>{if(ok){say(`Saved ${x.what}, ${rs(x.amount)}.`);reset();money();}});};
+
+/* photos */
+const photos=()=>{$('pcount').textContent=T.photos.length?`${T.photos.length} photo${T.photos.length===1?'':'s'}, newest first. Tap one to open it.`:'No photos yet.';
+$('plist').replaceChildren(...T.photos.map(p=>{const a=document.createElement('a'),i=document.createElement('img'),pid=encodeURIComponent(p.id);a.href=`https://drive.google.com/file/d/${pid}/view`;a.target='_blank';a.rel='noopener';i.loading='lazy';i.alt=`Trip photo${p.by?' from '+p.by:''}`;i.src=`https://drive.google.com/thumbnail?id=${pid}&sz=w600`;a.append(i);if(p.by){const s=document.createElement('span');s.textContent=p.by;a.append(s);}return a;}));};
+const b64=blob=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result.split(',')[1]);r.onerror=n;r.readAsDataURL(blob);});
+const shrink=async f=>{try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,2560/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();const o=await new Promise(y=>c.toBlob(y,'image/jpeg',.86));if(o)return{blob:o,type:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg'};}catch{}
+const t=f.type||(/\.hei[cf]$/i.test(f.name)?'image/heic':'');if(f.size>10485760)throw Error(`${f.name} is over 10 MB and couldn’t be resized.`);return{blob:f,type:t,name:f.name};};
+$('pform').onsubmit=e=>{e.preventDefault();const fs=[...$('pfiles').files],by=$('pby').value;busy($('psend'),'Uploading…',async()=>{let done=0;const bad=[];
+for(const f of fs){$('psend').textContent=`Uploading ${done+bad.length+1} of ${fs.length}…`;try{const s=await shrink(f);await call({a:'addPhoto',by,name:s.name,type:s.type,data:await b64(s.blob)});done++;}catch(x){bad.push(x.message);if(!pin)break;}}
+if(done){T.photos=(await call({a:'photos'})).photos;photos();$('pform').reset();$('pby').value=by;}
+say(bad.length?`Uploaded ${done} of ${fs.length}. ${bad[0]}`:`Uploaded ${done} photo${done===1?'':'s'}.`,bad.length>0);});};
+
+const fill=()=>{const o=T.members.map(m=>`<option>${esc(m)}</option>`).join('');$('paidby').innerHTML=o;$('pby').innerHTML=o;
+$('who').innerHTML=T.members.map((m,i)=>`<div><input type="checkbox" id="w${i}" value="${esc(m)}" checked><label for="w${i}">${esc(m)}</label><input data-n="${esc(m)}" inputmode="decimal" aria-label="${esc(m)}’s share in rupees"></div>`).join('');
+$('album').hidden=!/^https:\/\/(photos\.app\.goo\.gl|photos\.google\.com)\//.test(T.album);if(!$('album').hidden)$('album').href=T.album;reset();money();photos();};
+
+const load=u=>fetch(u).then(r=>r.ok?r.json():[]).then(j=>Array.isArray(j)?j:j.readings||[]).catch(()=>[]);
+load('data.json?'+Date.now()).then(r=>{tickets(r);if(!D.length)$('sum').textContent='The readings didn’t load. Please refresh the page.';});
+if(API)fetch(API).then(r=>r.json()).then(j=>{$('sync').hidden=!j.sync;tickets(j.readings||[]);}).catch(()=>{});
+route();
 }
 </script></body></html>
