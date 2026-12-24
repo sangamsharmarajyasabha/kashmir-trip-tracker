@@ -53,9 +53,9 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;bo
 
 <section id="tab-photos" hidden>
 <form class="card" id="pform" style="max-width:560px"><h2>Add photos</h2>
-<div class="row2 fields"><label>Your name<select id="pby"></select></label><label>Photos<input id="pfiles" type="file" accept="image/*" multiple required></label></div>
-<p class="mute">Copies are resized to 2560 pixels and saved in the trip’s Google Drive folder. Keep your originals.</p><p class="mute" id="open" hidden>The trip PIN is easy to guess, so anyone with this page’s link could see these photos. Don’t add anything private.</p>
-<div class="bar" style="justify-content:start"><button class="main" id="psend">Upload</button><a class="btn" id="album" target="_blank" rel="noopener" hidden>Open the Google Photos album</a></div></form>
+<div class="row2 fields"><label>Your name<select id="pby"></select></label><label>Photos (choose as many as you like)<input id="pfiles" type="file" accept="image/*" multiple required></label></div>
+<p class="mute">Copies are resized to 2560 pixels and saved in the Google Drive folder “Kashmir trip photos”. Keep your originals.</p><p class="mute" id="open" hidden>The trip PIN is easy to guess, so anyone with this page’s link could see these photos. Don’t add anything private.</p>
+<div class="bar" style="justify-content:start"><button class="main" id="psend">Upload</button><a class="btn" id="folder" target="_blank" rel="noopener" hidden>View all uploaded photos</a><a class="btn" id="album" target="_blank" rel="noopener" hidden>Open the Google Photos album</a></div></form>
 <p class="mute" id="pcount" style="margin-top:20px"></p><div class="photos" id="plist"></div></section>
 </main>
 <script src="config.js"></script>
@@ -142,13 +142,21 @@ $('plist').replaceChildren(...T.photos.map(p=>{const a=document.createElement('a
 const b64=blob=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result.split(',')[1]);r.onerror=n;r.readAsDataURL(blob);});
 const shrink=async f=>{try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,2560/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();const o=await new Promise(y=>c.toBlob(y,'image/jpeg',.86));if(o)return{blob:o,type:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg'};}catch{}
 const t=f.type||(/\.hei[cf]$/i.test(f.name)?'image/heic':'');if(f.size>10485760)throw Error(`${f.name} is over 10 MB and couldn’t be resized.`);return{blob:f,type:t,name:f.name};};
-$('pform').onsubmit=e=>{e.preventDefault();const fs=[...$('pfiles').files],by=$('pby').value;busy($('psend'),'Uploading…',async()=>{let done=0;const bad=[];
-for(const f of fs){$('psend').textContent=`Uploading ${done+bad.length+1} of ${fs.length}…`;try{const s=await shrink(f);await call({a:'addPhoto',by,name:s.name,type:s.type,data:await b64(s.blob)});done++;}catch(x){bad.push(x.message);if(!pin)break;}}
-if(done){T.photos=(await call({a:'photos'})).photos;photos();$('pform').reset();$('pby').value=by;}
-say(bad.length?`Uploaded ${done} of ${fs.length}. ${bad[0]}`:`Uploaded ${done} photo${done===1?'':'s'}.`,bad.length>0);});};
+/* one picture is resized at a time, up to three are sent at once */
+let sending=false;addEventListener('beforeunload',e=>{if(sending)e.preventDefault();});
+$('pfiles').onchange=()=>{const n=$('pfiles').files.length;$('psend').textContent=n>1?`Upload ${n} photos`:'Upload';};
+$('pform').onsubmit=e=>{e.preventDefault();const fs=[...$('pfiles').files],by=$('pby').value;$('psend').textContent='Upload';sending=true;
+busy($('psend'),'Uploading…',async()=>{let done=0;const bad=[],going=new Set(),step=()=>{$('psend').textContent=`Uploading… ${done+bad.length} of ${fs.length} done`;};step();
+for(const f of fs){if(!pin)break;let s;try{s=await shrink(f);}catch(x){bad.push([f.name,x.message]);step();continue;}
+while(going.size>=3)await Promise.race(going);
+const job=(async()=>{try{await call({a:'addPhoto',by,name:s.name,type:s.type,data:await b64(s.blob)});done++;}catch(x){bad.push([f.name,x.message]);}step();})().finally(()=>going.delete(job));going.add(job);}
+await Promise.all(going);$('pform').reset();$('pby').value=by;
+if(done&&pin){T.photos=(await call({a:'photos'})).photos;photos();}
+say(bad.length?`Uploaded ${done} of ${fs.length}. Not uploaded: ${bad.slice(0,5).map(x=>x[0]).join(', ')}${bad.length>5?` and ${bad.length-5} more`:''}. ${bad[0][1]}`:`Uploaded ${done} photo${done===1?'':'s'}.`,bad.length>0);}).finally(()=>{sending=false;});};
 
 const fill=()=>{$('open').hidden=!T.open;const o=T.members.map(m=>`<option>${esc(m)}</option>`).join('');$('paidby').innerHTML=o;$('pby').innerHTML=o;
 $('who').innerHTML=T.members.map((m,i)=>`<div><input type="checkbox" id="w${i}" value="${esc(m)}" checked><label for="w${i}">${esc(m)}</label><input data-n="${esc(m)}" inputmode="decimal" aria-label="${esc(m)}’s share in rupees"></div>`).join('');
+$('folder').hidden=!/^https:\/\/drive\.google\.com\/drive\/folders\/[\w-]+$/.test(T.folder);if(!$('folder').hidden)$('folder').href=T.folder;
 $('album').hidden=!/^https:\/\/(photos\.app\.goo\.gl|photos\.google\.com)\//.test(T.album);if(!$('album').hidden)$('album').href=T.album;reset();money();photos();};
 
 const load=u=>fetch(u).then(r=>r.ok?r.json():[]).then(j=>Array.isArray(j)?j:j.readings||[]).catch(()=>[]);
