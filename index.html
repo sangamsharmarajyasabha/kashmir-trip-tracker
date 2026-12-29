@@ -206,7 +206,7 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 <div class="ways" id="cards"></div>
 <div class="log"><h2>Day by day</h2><p class="mute">Last reading of each day for all three of you. “Up” is places gained since that ticket’s previous day.</p>
 <table><thead id="lh"></thead><tbody id="log"></tbody></table></div>
-<p class="mute src">Each ticket’s first reading is the status printed on it, dated to its booking day. Later readings are from RailRadar, ConfirmTkt, RailYatri or a PNR service on RapidAPI, none of them run by Indian Railways. Chances are each service’s own prediction. Platforms and coach order are the planned ones from RailRadar and can change on the day, so check the board at the station. Charts follow Anil’s position. Check the official status before you travel.</p>
+<p class="mute src">Each ticket’s first reading is the status printed on it, dated to its booking day. Later readings are from RailRadar, ConfirmTkt, RailYatri or a PNR service on RapidAPI, none of them run by Indian Railways. Chances are each service’s own prediction. Platforms, coach order and expected times are from RailRadar and can change on the day, so check the board at the station. Charts follow Anil’s position. Check the official status before you travel.</p>
 </section>
 
 <section id="tab-expenses" class="tab" hidden><div class="split">
@@ -326,15 +326,16 @@ const apart=z=>z.c1!=null&&!(z.c1===z.c2&&z.c2===z.c3),hm=s=>F({hour:'numeric',m
 const odds=(R,z)=>{if(three(z).every(cnf)||apart(z))return'';const r=[...R].reverse().find(r=>r.c!=null||r.c1!=null&&!apart(r));if(!r||new Date(z.at)-new Date(r.at)>432e5)return'';const c=r.c??r.c1;return `${typeof c==='number'?c+'%':c} chance for this ticket, says ${r.from}${r===z?'':' at '+hm(r.at)}`;};
 /* platforms, coaches and delay: the plan above, until a sync brings newer details */
 let TR={};const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
-const about=l=>{const x=TR[l.t]||{},over=Date.now()>ist(l.arr)+Math.max(0,x.late||0)*6e4,live=x.late!=null&&!x.in&&!over&&Date.now()-new Date(x.at)<54e5;return{pf:x.pf||l.pf,pt:x.pt||l.pt,co:(x.co||l.co).split(' '),over,late:live?x.late:null,near:x.near,at:x.at};};
+/* late: how late it runs now. exp: how late it is expected where you get off, known before it leaves too, and dropped once it is old */
+const about=l=>{const x=TR[l.t]||{},n=Date.now(),age=n-new Date(x.at),over=n>ist(l.arr)+Math.max(0,x.late||0,x.exp||0)*6e4,on=!x.in&&!over;return{pf:x.pf||l.pf,pt:x.pt||l.pt,co:(x.co||l.co).split(' '),over,late:x.late!=null&&on&&age<54e5?x.late:null,exp:Number.isFinite(x.exp)&&on&&age<(n>ist(l.dep)?54e5:1728e5)?Math.max(0,x.exp):null,near:x.near,at:x.at};};
 const centre=l=>{const r=$('t'+l.t).querySelector('.rake'),m=r.querySelector('.mine');if(m&&r.clientWidth&&!r.dataset.seen){r.dataset.seen=1;r.scrollLeft=m.offsetLeft-(r.clientWidth-m.offsetWidth)/2;}};
 const journey=l=>{const el=$('t'+l.t),a=about(l),z=of(l.t).at(-1),q=s=>el.querySelector(s),mine=z?[...new Set([z.s1,z.s2,z.s3].filter(Boolean).map(s=>s.split(' ')[0]))]:[],at=c=>a.co.indexOf(c)+1;
 q('.pfs').hidden=q('.coach').hidden=a.over;q('.pf').textContent=`Platform ${a.pf} `+(a.pf===l.pf?'(planned)':`(was ${l.pf})`);q('.pt').textContent=`Platform ${a.pt}`;
-q('.run').hidden=a.late==null;q('.run').textContent=a.late==null?'':`${a.late>0?`Running ${a.late} min late`:'Running on time'} at ${hm(a.at)}${a.near?`, near ${a.near}`:''}`;
+const due=a.exp==null?'':hm(ist(l.arr)+a.exp*6e4),run=a.late!=null?`${a.late>0?`Running ${a.late} min late`:'Running on time'} at ${hm(a.at)}${a.near?`, near ${a.near}`:''}${due?`. Expected in ${l.b} at ${due}`:''}`:a.exp>0?`RailRadar expects it in ${l.b} at ${due.replace(' ','\u00a0')}, ${a.exp}\u00a0min\u00a0late`:'';q('.run').hidden=!run;q('.run').textContent=run;
 q('.coach .mute').textContent=mine.length>1?`Your coaches from the engine: ${mine.map(c=>at(c)?`${c} is ${nth(at(c))}`:c).join(', ')}.`:mine.length?at(mine[0])?`Your coach ${mine[0]} is ${nth(at(mine[0]))} of ${a.co.length} from the engine.`:`Your coach is ${mine[0]}. It isn’t in this list, so check the board on the platform.`:`Coaches from the engine. ${z&&!three(z).every(cnf)?'If this confirms, yours':'Yours'} comes with the chart, by ${l.by}.${z&&three(z).every(cnf)&&Date.now()>ist(l.chart)?' Press Sync now to get it.':''}`;
 const r=q('.rake'),k=a.co+'|'+mine;if(r.dataset.k!==k){r.dataset.k=k;delete r.dataset.seen;r.innerHTML=`<li class="eng">${ico('train')}<span class="vh">Engine</span></li>`+a.co.map(c=>`<li${mine.includes(c)?' class="mine" aria-current="true"':''}>${esc(c)}</li>`).join('');}centre(l);};
-const change=w=>{const[p,q]=LEGS.slice(w*2,w*2+2),a=about(p),b=about(q),e=$('ch'+w),gap=mins(p.arr,q.dep),left=gap-(a.late||0);
-e.textContent=`${span(gap)} to change trains at ${q.a}${a.late>0?left>0?`, about ${span(left)} at the current delay`:', but none left at the current delay':''}. Platform ${a.pt} to platform ${b.pf}.${a.late==null&&!a.over&&p.usual?` On average the first train gets here ${p.usual} min late.`:''}`;e.classList.toggle('tight',a.late>0&&left<20);};
+const change=w=>{const[p,q]=LEGS.slice(w*2,w*2+2),a=about(p),b=about(q),e=$('ch'+w),gap=mins(p.arr,q.dep),d=a.exp??a.late,left=gap-Math.max(0,d||0),pf=`Platform ${a.pt} to platform ${b.pf}.`,why=a.exp==null?`the first train is ${d} min late now`:`RailRadar expects the first train ${d} min late`;
+e.textContent=d>0?left>0?`About ${span(left)} to change trains at ${q.a}. The timetable gives ${span(gap)}, but ${why}. ${pf}`:`No time left to change trains at ${q.a}. The timetable gives ${span(gap)}, but ${why}. ${pf}`:`${span(gap)} to change trains at ${q.a}. ${pf}${d===0?a.exp===0?' The first train is expected on time.':'':!a.over&&p.usual?` On average the first train gets here ${p.usual} min late.`:''}`;e.classList.toggle('tight',d>0&&left<20);};
 const journeys=()=>{LEGS.forEach(journey);WAYS.forEach((_,w)=>change(w));};
 const chart=l=>{const box=$('t'+l.t).querySelector('.plot'),svg=box.firstElementChild,R=of(l.t),w=box.clientWidth,h=134,y0=h-24;if(!w||!R.length)return;
 const ts=D.map(r=>+new Date(r.at)),a=Math.min(...ts),b=Math.max(...ts),mx=Math.max(...D.map(r=>r.n),1),pts=R.map(r=>[+(7+(new Date(r.at)-a)/((b-a)||1)*(w-14)).toFixed(1),+(y0-r.n/mx*(y0-28)).toFixed(1)]),f=pts[0],z=pts.at(-1),two=z[0]-f[0]>70;
@@ -440,7 +441,7 @@ reset();money();};
 const load=u=>fetch(u).then(r=>r.ok?r.json():[]).then(j=>Array.isArray(j)?j:j.readings||[]).catch(()=>[]);
 load('data.json?'+Date.now()).then(r=>{tickets(r);if(!D.length)$('sum').textContent='The readings didn’t load. Please refresh the page.';});
 /* an old copy of this page, kept by a browser or left open on a phone, replaces itself with the newest one, unless something is open or half typed */
-const BUILD='1c89f178';let looked=0,pulled=Date.now();
+const BUILD='dc3561e6';let looked=0,pulled=Date.now();
 const midway=()=>!!document.querySelector('dialog[open]')||[...document.querySelectorAll('input')].some(i=>/^(text|number|search|url)$/.test(i.type)&&i.value!==i.defaultValue);
 const newest=async()=>{if(document.hidden||Date.now()-looked<6e4)return;looked=Date.now();let v='';try{const r=await fetch('build.txt?'+looked,{cache:'no-store'});if(r.ok)v=(await r.text()).trim();}catch{return;}
 if(/^[0-9a-f]{8}$/.test(v)&&v!==BUILD&&new URLSearchParams(location.search).get('u')!==v&&!midway())return location.replace(location.pathname+'?u='+v+location.hash);if(API&&Date.now()-pulled>12e4)pull();};
@@ -448,7 +449,8 @@ if(new URLSearchParams(location.search).get('u')===BUILD)history.replaceState(nu
 document.addEventListener('visibilitychange',newest);addEventListener('pageshow',e=>{if(e.persisted)newest();});newest();
 const pull=()=>{pulled=Date.now();return fetch(API).then(r=>r.json()).then(j=>{$('sync').hidden=!j.sync;quota(j.quota||null);$('hint').hidden=!j.hint;$('hint').textContent=j.hint?'Hint: '+j.hint:'';TR=j.trains||{};tickets(j.readings||[]);open_(true);if(!G)gallery();}).catch(()=>{});};
 if(API)pull();
-document.addEventListener('touchstart',()=>{},{passive:true});const beat=()=>{clock();journeys();};beat();setInterval(beat,3e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat();});
+document.addEventListener('touchstart',()=>{},{passive:true});/* an open page asks again every 10 minutes while one of the trains is about to run or running */
+const going=()=>LEGS.some(l=>Date.now()>ist(l.dep)-36e5&&Date.now()<ist(l.arr)+72e5),beat=()=>{clock();journeys();if(API&&!document.hidden&&Date.now()-pulled>6e5&&going()&&!midway())pull();};beat();setInterval(beat,3e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat();});
 tidy();route();requestAnimationFrame(()=>requestAnimationFrame(()=>ROOT.classList.add('ready')));
 }
 </script></body></html>
