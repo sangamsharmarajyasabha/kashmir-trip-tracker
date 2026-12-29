@@ -198,7 +198,7 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 <div class="ways" id="cards"></div>
 <div class="log"><h2>Day by day</h2><p class="mute">Last reading of each day for all three of you. “Up” is places gained since that ticket’s previous day.</p>
 <table><thead id="lh"></thead><tbody id="log"></tbody></table></div>
-<p class="mute src">Each ticket’s first reading is the status printed on it, dated to its booking day. Later readings are from ConfirmTkt, RailYatri or a PNR service on RapidAPI, none of them run by Indian Railways. Chances are ConfirmTkt’s or RailYatri’s own predictions. Charts follow Anil’s position. Check the official status before you travel.</p>
+<p class="mute src">Each ticket’s first reading is the status printed on it, dated to its booking day. Later readings are from RailRadar, ConfirmTkt, RailYatri or a PNR service on RapidAPI, none of them run by Indian Railways. Chances are each service’s own prediction. Charts follow Anil’s position. Check the official status before you travel.</p>
 </section>
 
 <section id="tab-expenses" class="tab" hidden><div class="split">
@@ -312,7 +312,7 @@ const of=t=>D.filter(r=>r.leg===t),cnf=p=>/^CNF/.test(p),three=r=>[r.p1,r.p2,r.p
 const roll=(el,a,b)=>{el.textContent=b;if(calm||a===b||document.hidden)return;const t0=performance.now(),go=t=>{if(!el.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/1200)),e=1-(1-k)**4;el.textContent=Math.round(a+(b-a)*e);if(k<1)requestAnimationFrame(go);};el.textContent=a;requestAnimationFrame(go);setTimeout(()=>{if(el.isConnected)el.textContent=b;},1400);};
 const shown={};
 const paint=l=>{const R=of(l.t),el=$('t'+l.t);if(!R.length)return;const f=R[0],z=R.at(-1),P=three(z),g=f.n-z.n,mv=el.querySelector('.move');
-all('.pax li',el).forEach((li,i)=>{const p=P[i],k=l.t+i,b=li.querySelector('b'),c=z['c'+(i+1)],m=num(p),was=num(shown[k]);li.classList.toggle('no',c==null);li.querySelector('.ch').textContent=c==null?'':c+(typeof c==='number'?'%':'')+' chance';
+all('.pax li',el).forEach((li,i)=>{const p=P[i],k=l.t+i,b=li.querySelector('b'),c=z['c'+(i+1)],m=num(p),was=num(shown[k]),seat=cnf(p)&&z['s'+(i+1)];li.classList.toggle('no',c==null&&!seat);li.querySelector('.ch').textContent=seat?seat.replace(' ',', seat '):c==null?'':c+(typeof c==='number'?'%':'')+' chance';
 if(shown[k]===p)return;b.className=(cnf(p)?'ok ':'')+(m?'':'long');if(m){b.innerHTML=`<small>${m[1]}</small> <span>${m[2]}</span>`;if(was&&was[1]===m[1])roll(b.lastChild,+was[2],+m[2]);}else b.textContent=p;if(shown[k])b.classList.add('pulse');shown[k]=p;});
 const same=P.every(p=>num(p)?.[1]==='WL');mv.className='move '+(same?(g<0?'down':g>0?'up':''):P.some(p=>/^WL/.test(p))||P.includes('CAN')?'':'up');
 mv.innerHTML=(same&&g?ico('up'):'')+esc(z.n?`${g<0?'Down':'Up'} ${Math.abs(g)} place${Math.abs(g)===1?'':'s'} since ${day(f.at)}`:P.some(p=>/^WL/.test(p))?'Partly off the waitlist':P.every(cnf)?'Confirmed for all three':P.includes('CAN')?'Cancelled':'Off the waitlist');
@@ -348,7 +348,7 @@ $('log').innerHTML=Object.keys(days).sort().map(k=>`<tr><td>${day(k+'T12:00:00+0
 let Q=null;const quota=q=>{if(q!==undefined)Q=q;const e=$('quota');e.hidden=!Q;if(!Q)return;$('sync').disabled=Q.now===0;
 const n=k=>`${k||'No'} sync${k===1?'':'s'}`,r=Q.resets?` (resets ${day(Q.resets+'T12:00:00+05:30')})`:'';
 e.textContent=`${n(Q.all)} left this month${r}`+(!Q.early||!Q.all?'':Q.now?`, ${Q.now} of them before 30 Dec`:'. Saved for the travel days, from 30 Dec.');};
-const doSync=()=>{ROOT.classList.add('syncing');return busy($('sync'),'Checking…',async()=>{let r;try{r=await call({a:'sync',pin});}catch(e){if(e.pin){pin='';store.set('trip-pin',null);wantSync=true;route();}throw e;}quota(r.quota);store.set('trip-pin',pin);tickets(r.readings);say(r.note||(r.failed?.length?`Updated ${r.checked-r.failed.length} of ${r.checked} tickets. The rest couldn’t be read, so they show their last reading.`:r.checked===4?'All four tickets updated.':`Updated the ${r.checked} tickets still to travel.`),!!r.failed?.length);}).then(()=>{ROOT.classList.remove('syncing');quota();});};
+const doSync=()=>{ROOT.classList.add('syncing');return busy($('sync'),'Checking…',async()=>{let r;try{r=await call({a:'sync',pin});}catch(e){if(e.pin){pin='';store.set('trip-pin',null);wantSync=true;route();}throw e;}quota(r.quota);store.set('trip-pin',pin);tickets(r.readings);say(r.note||(r.failed?.length?`Updated ${r.checked-r.failed.length} of ${r.checked} tickets. The rest couldn’t be read, so they show their last reading.`:r.skipped?`Updated the ${r.checked===1?'ticket':r.checked+' tickets'} still waiting. Confirmed ones are checked once a day.`:r.checked===4?'All four tickets updated.':`Updated the ${r.checked} tickets still to travel.`),!!r.failed?.length);}).then(()=>{ROOT.classList.remove('syncing');quota();});};
 $('sync').onclick=()=>{if(pin)return doSync();wantSync=true;route();$('gate').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});};
 
 /* expenses */
@@ -423,7 +423,7 @@ reset();money();};
 const load=u=>fetch(u).then(r=>r.ok?r.json():[]).then(j=>Array.isArray(j)?j:j.readings||[]).catch(()=>[]);
 load('data.json?'+Date.now()).then(r=>{tickets(r);if(!D.length)$('sum').textContent='The readings didn’t load. Please refresh the page.';});
 /* an old copy of this page, kept by a browser or left open on a phone, replaces itself with the newest one, unless something is open or half typed */
-const BUILD='027c4df3';let looked=0,pulled=Date.now();
+const BUILD='1c986d30';let looked=0,pulled=Date.now();
 const midway=()=>!!document.querySelector('dialog[open]')||[...document.querySelectorAll('input')].some(i=>/^(text|number|search|url)$/.test(i.type)&&i.value!==i.defaultValue);
 const newest=async()=>{if(document.hidden||Date.now()-looked<6e4)return;looked=Date.now();let v='';try{const r=await fetch('build.txt?'+looked,{cache:'no-store'});if(r.ok)v=(await r.text()).trim();}catch{return;}
 if(/^[0-9a-f]{8}$/.test(v)&&v!==BUILD&&new URLSearchParams(location.search).get('u')!==v&&!midway())return location.replace(location.pathname+'?u='+v+location.hash);if(API&&Date.now()-pulled>12e4)pull();};
