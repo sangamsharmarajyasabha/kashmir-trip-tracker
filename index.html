@@ -74,7 +74,7 @@ input:checked+.chip .av{transform:scale(1.08) rotate(-6deg)}
 .ready .hero{transition:height .6s cubic-bezier(.3,0,.1,1)}.ready .art{transition:transform .6s cubic-bezier(.3,0,.1,1)}
 
 /* ---- tabs: a thumb bar on phones, a floating bar on wide screens ---- */
-nav{--w:calc((100% - 12px)/3);position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);padding:6px;border-radius:22px;background:var(--glass);box-shadow:0 12px 34px -8px var(--shadow),0 0 0 1px var(--line)}
+nav{--w:calc((100% - 12px)/4);position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:22px;background:var(--glass);box-shadow:0 12px 34px -8px var(--shadow),0 0 0 1px var(--line)}
 nav::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:var(--w);border-radius:16px;background:var(--crocus);transform:translateX(calc(var(--i,0)*100%));transition:transform .45s cubic-bezier(.3,1.35,.45,1)}
 nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:16px;color:var(--mute);font-size:14px;font-weight:600;line-height:1.2;text-decoration:none;transition:color .25s}nav a[aria-current]{color:var(--on)}nav a[aria-current] .ic{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hop{40%{transform:translateY(-4px) scale(1.08)}}
@@ -144,6 +144,18 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 #tview[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}#tview h2{padding:max(16px,env(safe-area-inset-top)) 74px 16px 18px;font-size:21px;min-height:68px;display:flex;align-items:center}#tview .vcap{position:static;padding:12px 18px calc(14px + env(safe-area-inset-bottom));font-weight:500;font-size:15px;line-height:1.35}#tview .vcap span{flex:1 1 200px}#tget{background:#fff;color:#4a21a8}@media(hover:hover){#tget:hover{background:#ece4ff}}
 .tpic{overflow:auto;overscroll-behavior:contain;outline-offset:-3px}.tpic img{display:block;width:max(960px,100%);width:max(960px,min(100%,(100dvh - 150px)*1.415));height:auto;margin:0 auto;background:#fff}@media(max-resolution:1.6dppx){.tpic img{width:max(1240px,min(100%,1400px))}}.tpic p{max-width:34ch;margin:0 auto;padding:18vh 24px;text-align:center}.tpic p button{margin-top:16px}
 
+/* ---- Kashmir ---- */
+.valley{display:grid;gap:22px;margin-top:10px}.valley .mute a{color:inherit;font-weight:600;text-underline-offset:3px}
+#wplace{grid-auto-flow:row;grid-template-columns:repeat(4,auto)}#wplace span{font-size:15px;padding:4px 6px}
+.wnow{display:flex;align-items:center;gap:14px;margin-bottom:12px}.wnow b{flex:none;font-size:52px;line-height:1;font-weight:750;font-stretch:108%;letter-spacing:-.03em;white-space:nowrap}.wnow p{line-height:1.35}.wnow strong{display:block;font-weight:700}
+.warn{padding:10px 14px;border-radius:14px;background:var(--tint);font-weight:600;font-size:15px;line-height:1.4;margin-bottom:12px}
+.wday{display:grid;grid-template-columns:98px 26px 1fr;gap:0 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.wday:last-child{padding-bottom:0}.wday>div>b{display:block;line-height:1.25}.wday small{display:block;font-size:14px;line-height:1.3;color:var(--mute)}.wday>.ic{width:27px;height:27px;color:var(--crocus)}
+.deg{display:grid;grid-template-columns:38px 1fr 34px;gap:9px;align-items:center;font-weight:650;font-variant-numeric:tabular-nums}.deg span:first-child{text-align:right;color:var(--mute)}.deg i{position:relative;height:8px;border-radius:4px;background:var(--tint)}.deg i::before{content:"";position:absolute;top:0;bottom:0;left:var(--l);right:var(--r);border-radius:4px;background:var(--crocus)}.deg i::after{content:"";position:absolute;top:-3px;bottom:-3px;left:var(--z);width:2px;margin-left:-1px;background:var(--edge)}.wday small.say{margin:3px 0 0 47px}
+.hotel{align-self:start}.hotel h2{font-size:23px}.hotel .band p{margin-top:4px}.hotel .route{margin-top:15px}@media(max-width:365px){.hotel .route{gap:6px}.hotel .route b{font-size:18px}.hotel .nights{font-size:15px}}.nights{display:flex;align-items:center;gap:9px;white-space:nowrap;font-weight:600}.nights::before,.nights::after{content:"";flex:1;height:2px;background:#fff9}@media(max-width:399px){.nights{justify-content:center}.nights::before,.nights::after{display:none}}
+.hotel .stub{grid-template-columns:minmax(0,1fr);gap:16px}.map{height:300px;border-radius:14px;overflow:hidden;background:var(--tint)}.map iframe{display:block;width:100%;height:100%;border:0}
+.legs{display:grid;gap:11px;font-size:15px;line-height:1.45}.legs li{display:grid;grid-template-columns:24px 1fr;gap:11px}.legs .ic{width:24px;height:20px;margin-top:1px;fill:var(--crocus);stroke:none}.legs li+li .ic{transform:scaleX(-1)}
+.nhead{display:grid;gap:14px}.nlist li{border-top:1px solid var(--line)}.nlist li:first-child{border-top:0}.nlist a{display:block;padding:12px 0;color:inherit;text-decoration:none;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.nlist small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--mute)}@media(hover:hover){.nlist a:hover{color:var(--crocus)}}#nbody button{margin-top:8px}
+
 /* ---- messages ---- */
 .msg{position:fixed;z-index:30;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:8px;padding:8px 8px 8px 18px;min-height:52px;border-radius:16px;background:var(--toast);color:var(--ontoast);font-weight:500;line-height:1.35;box-shadow:0 16px 36px -10px #12043073;animation:toast .45s cubic-bezier(.2,1.25,.4,1)}@keyframes toast{from{opacity:0;transform:translate(-50%,30px) scale(.94)}}
 .msg.bad{background:#a3201a;color:#fff}.msg span{padding:4px 8px 4px 0}.msg button{min-height:40px;padding:4px 14px;border:0;background:#ffffff2e;color:inherit;border-radius:11px}:root[data-mode=purple] .msg:not(.bad) button{background:#24104f1f}.msg .no{width:40px;padding:0;background:none!important;flex:none}
@@ -151,10 +163,11 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 @media(max-width:699px){.log thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.log tr{display:block;padding:13px 0;border-top:1px solid var(--line)}.log td{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;border:0;padding:3px 0}.log td[data-l]::before{content:attr(data-l);color:var(--mute)}.log td:first-child{font-weight:700;font-size:18px}.log td.nil{display:none}}
 @media(min-width:640px){.word h1{font-size:clamp(52px,7.3vw,106px)}.hero{height:calc(var(--h) + 104px)}.word{grid-template:"t m" auto "n ." auto "x ." auto/1fr auto;padding-top:22px;gap:2px 20px}.word #count{font-size:clamp(21px,2.2vw,30px);margin-top:6px}.word #next{font-size:17px}.modes{align-self:start}.photos{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.panel{padding:24px}.add .main{justify-self:start}.now{grid-template-columns:1fr auto;align-items:center}.now strong{font-size:clamp(27px,3.4vw,34px)}.syncbox{justify-items:end;text-align:right}.hero.low .word{padding-top:16px}}
 @media(min-width:700px){th{padding-top:0;border:0}.vp,.vn{display:inline-flex}.strip figure{padding:64px 84px calc(84px + env(safe-area-inset-bottom))}
-.dock{position:sticky;top:0;z-index:20;padding:8px max(18px,calc((100% - 1184px)/2)) 20px;background:linear-gradient(var(--page) 74%,transparent)}nav{position:relative;left:auto;right:auto;bottom:auto;width:max-content;grid-template-columns:repeat(3,132px)}nav a{flex-direction:row;gap:8px;min-height:46px;font-size:16px}.msg{bottom:28px}main{padding-bottom:64px}#gate{scroll-margin:96px}}
+.dock{position:sticky;top:0;z-index:20;padding:8px max(18px,calc((100% - 1184px)/2)) 20px;background:linear-gradient(var(--page) 74%,transparent)}nav{position:relative;left:auto;right:auto;bottom:auto;width:max-content;grid-template-columns:repeat(4,132px)}nav a{flex-direction:row;gap:8px;min-height:46px;font-size:16px}.msg{bottom:28px}main{padding-bottom:64px}#gate{scroll-margin:96px}}
 @container(max-width:315px){.tk{grid-template-columns:repeat(2,minmax(0,1fr))}.tk .sv{grid-column:1/-1}}
 @container(min-width:470px){.rake{margin:9px -22px 0;padding:0 22px 9px}.tk{gap:10px}.tk>*{font-size:16px}.stub{grid-template-columns:minmax(212px,.8fr) 1fr;gap:26px;padding:20px 22px 16px}.band{padding:18px 22px 16px}.pax{grid-template-columns:1fr;gap:12px;align-content:center}.pax li{grid-template-columns:30px 1fr auto;gap:0 10px}.pax .av{width:30px;height:30px;font-size:15px;grid-column:1;grid-row:1/3}.pax .nm{grid-column:2;grid-row:1;font-size:16px;font-weight:600;line-height:1.25}.pax .ch{grid-column:2;grid-row:2}.pax b{grid-column:3;grid-row:1/3}.pax li.no .nm{grid-row:1/3}.pax li.no .ch{display:none}.route b{font-size:23px}}
-@media(min-width:960px){.ways{grid-template-columns:1fr 1fr;gap:34px}.split{grid-template-columns:400px 1fr;gap:26px;align-items:start}.add{grid-template:auto auto auto 1fr/1fr 1.05fr;column-gap:36px;align-items:start}.care{grid-column:2;grid-row:1/5}#xopen{display:none}}
+@media(max-width:399px){#wplace{grid-template-columns:1fr 1fr}.wday{grid-template-columns:88px 24px 1fr;gap:0 9px}}@media(min-width:640px){.nhead{grid-template-columns:1fr 280px;align-items:center}}
+@media(min-width:960px){.valley{grid-template-columns:1fr 1fr;gap:26px}.news{grid-column:1/-1}.nlist{columns:2;column-gap:44px}.nlist li{break-inside:avoid}.nlist li:first-child{border-top:1px solid var(--line)}.ways{grid-template-columns:1fr 1fr;gap:34px}.split{grid-template-columns:400px 1fr;gap:26px;align-items:start}.add{grid-template:auto auto auto 1fr/1fr 1.05fr;column-gap:36px;align-items:start}.care{grid-column:2;grid-row:1/5}#xopen{display:none}}
 @media(min-width:640px) and (max-height:500px){.strip figure{padding:10px 84px calc(66px + env(safe-area-inset-bottom))}}
 @media(max-width:959px){#xform:not(.open){display:none}}@media(min-width:960px){#xcancel.new{display:none}}
 @media(max-width:479px){.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.pick .chip{display:flex;justify-content:center;gap:6px;padding:6px 8px 6px 5px;font-size:15px}.pick .av{width:26px;height:26px;font-size:14px}}
@@ -179,6 +192,14 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-mount" viewBox="0 0 24 24"><path d="M2.500 19.500L9 7l4 7 2.500-4 6 9.500zM7 11l2 1.500 1.800-1.500"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.500h10a4 4 0 0 0 .6-7.950A5.600 5.600 0 0 0 6.900 9.600 4.500 4.500 0 0 0 7 18.500z"/></symbol>
+<symbol id="i-partly" viewBox="0 0 24 24"><path d="M8.500 19.500h8.500a3.300 3.300 0 0 0 .4-6.570 4.700 4.700 0 0 0-9-.750A3.700 3.700 0 0 0 8.500 19.500zM5.200 11.800a4 4 0 1 1 7.300-3.200M8.800 2.200v1.300M3.300 4.500l.9.9M1.500 9.900h1.300M14.300 4.500l-.9.9"/></symbol>
+<symbol id="i-snowy" viewBox="0 0 24 24"><path d="M7.200 14.500h9.600a3.700 3.700 0 0 0 .5-7.360 5.300 5.300 0 0 0-10.200-.840A4.150 4.150 0 0 0 7.200 14.500zM8 18h.01M12 18h.01M16 18h.01M10 21.300h.01M14 21.300h.01"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M7.200 14.500h9.600a3.700 3.700 0 0 0 .5-7.360 5.300 5.300 0 0 0-10.200-.840A4.150 4.150 0 0 0 7.200 14.500zM8.700 17.800l-1 3M12.700 17.800l-1 3M16.700 17.800l-1 3"/></symbol>
+<symbol id="i-mixed" viewBox="0 0 24 24"><path d="M7.200 14.500h9.600a3.700 3.700 0 0 0 .5-7.360 5.300 5.300 0 0 0-10.200-.840A4.150 4.150 0 0 0 7.200 14.500zM8.200 17.800l-1 3M12 18h.01M12 21.300h.01M16.800 17.800l-1 3"/></symbol>
+<symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 8h13M7 12h13M4 16h12"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></symbol>
 <symbol id="i-train" viewBox="0 0 24 20"><path fill-rule="evenodd" d="M23.5 14.500C22.5 8 18 4 12 4H1v10.500zM10.5 7h-3v3.500h3zM5.8 7h-3v3.500h3zM18 9.800C16.8 8 15 7 12.5 7v3.500h5.800zM3 16h6v1.700H3zM14 16h6v1.700h-6z"/></symbol>
 </defs></svg>
 
@@ -191,7 +212,7 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 <div class="modes" role="group" aria-label="Colours"><button type="button" data-m="light"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Light</button><button type="button" data-m="purple"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>Purple</button></div></div>
 </header>
 
-<div class="dock"><nav id="nav" aria-label="Sections"><a href="#tickets"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>Tickets</a><a href="#expenses"><svg class="ic" aria-hidden="true"><use href="#i-money"/></svg>Expenses</a><a href="#photos"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg>Photos</a></nav></div>
+<div class="dock"><nav id="nav" aria-label="Sections"><a href="#tickets"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>Tickets</a><a href="#expenses"><svg class="ic" aria-hidden="true"><use href="#i-money"/></svg>Expenses</a><a href="#photos"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg>Photos</a><a href="#kashmir"><svg class="ic" aria-hidden="true"><use href="#i-mount"/></svg>Kashmir</a></nav></div>
 
 <main>
 <section id="gate" class="gate tab" hidden><form class="panel" id="pinform">
@@ -233,6 +254,20 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 <p class="mute">The album is called “Kashmir trip”. Adding needs a Google account. Anyone with this page’s link can see the album and add to it.</p></div>
 <div class="galhead"><p id="pcount"></p><a class="btn" id="album" href="https://photos.app.goo.gl/i5mU7NdZ1speUhyY7" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>View all uploaded photos</a></div>
 <div class="empty" id="plist"></div></section>
+
+<section id="tab-kashmir" class="tab" hidden><div class="valley">
+<div class="panel wx"><h2>Weather</h2><div class="seg" id="wplace" role="radiogroup" aria-label="Place"></div>
+<div id="wbody"></div>
+<p class="mute">Forecast from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, using the ECMWF AIFS model. Official one: <a href="https://mausam.imd.gov.in/srinagar/" target="_blank" rel="noopener">MeT Srinagar</a>.</p></div>
+<article class="ticket hotel" aria-label="Hotel"><div class="band"><h2>Crown Plaza Residency</h2><p>Munawar Link Road, Munawara Abad, Srinagar 190001</p>
+<div class="route"><div><b>Thu 31 Dec</b><span>Check in</span></div><span class="nights">3 nights</span><div class="end"><b>Sun 3 Jan</b><span>Check out</span></div></div>
+<div class="tk"><a class="btn sv" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Crown+Plaza+Residency+Srinagar&amp;destination_place_id=ChIJNVurm4aP4TgR0rPI5tHiufw">Directions</a><a class="btn" href="tel:+918491047066">Call hotel</a><button type="button" id="hcopy" aria-live="polite">Copy address</button></div></div>
+<div class="stub"><div class="map" id="hmap"></div>
+<ul class="legs"><li><svg class="ic" aria-hidden="true"><use href="#i-train"/></svg><span><b>Going in.</b> Your train reaches Srinagar at 18:05. The hotel is 12.7 km from the station, about 35 min by car.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-train"/></svg><span><b>Coming back.</b> For the 08:00 train on 3 Jan, leave the hotel by about 06:15. There is a security check at the station. Go earlier if it snows.</span></li></ul>
+<p class="mute">Phone 084910 47066. <a href="https://crownplazakashmir.co.in/" target="_blank" rel="noopener">Hotel website</a></p></div></article>
+<div class="panel news"><div class="nhead"><h2>News from Kashmir</h2><div class="seg" role="radiogroup" aria-label="Which news"><label><input type="radio" name="nk" value="trip" checked><span>For your trip</span></label><label><input type="radio" name="nk" value="all"><span>All news</span></label></div></div>
+<div id="nbody"></div><p class="mute">Headlines from the last 3 days from Kashmir Observer, Kashmir Life and Rising Kashmir. Each one opens on the paper’s own site.</p></div>
+</div></section>
 </main>
 
 <div id="msgs" role="status"></div>
@@ -271,12 +306,12 @@ const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.h
 document.startViewTransition(()=>mode(m)).ready.then(()=>ROOT.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(.5,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});});
 
 /* sections */
-const TABS=['tickets','expenses','photos'];let at=-1,opening=null,failed=false;
+const TABS=['tickets','expenses','photos','kashmir'];let at=-1,opening=null,failed=false;
 const route=()=>{const i=Math.max(0,TABS.indexOf(location.hash.slice(1))),priv=i>0;
 if(at>=0&&at!==i){document.body.style.setProperty('--way',i>at?1:-1);scrollTo({top:0,behavior:'instant'});}at=i;$('nav').style.setProperty('--i',i);$('hero').classList.toggle('low',priv);
 all('#nav a').forEach((a,k)=>k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 const need=wantSync&&!pin,lost=i===1&&!T;
-$('tab-tickets').hidden=priv;$('gate').hidden=!need||!API;$('tab-expenses').hidden=i!==1||!T;$('tab-photos').hidden=i!==2;$('loading').hidden=!lost||failed||!API;$('retry').hidden=!lost||!failed;
+$('tab-tickets').hidden=priv;$('gate').hidden=!need||!API;$('tab-expenses').hidden=i!==1||!T;$('tab-photos').hidden=i!==2;$('tab-kashmir').hidden=i!==3;if(i===3)kash();$('loading').hidden=!lost||failed||!API;$('retry').hidden=!lost||!failed;
 if(!API&&i===1)return say('Expenses aren’t connected yet.',true);peek();
 if(lost&&!failed)open_();if(need&&API)$('pin').focus();};
 /* quiet: fetched ahead of time while you look at the tickets, so the other tabs open at once */
@@ -299,8 +334,8 @@ const card=l=>`<article class="ticket" id="t${l.t}" aria-label="${l.a} to ${l.b}
 $('cards').innerHTML=WAYS.map(([n,d],w)=>{const[p,q]=LEGS.slice(w*2,w*2+2);return `<section class="way"><h2>${n} <span>${d}</span></h2>${card(p)}<p class="change" id="ch${w}"></p>${card(q)}</section>`;}).join('');
 /* an earlier link carried a key after the #; it opens the same page now */
 const tidy=()=>{if(/^#k=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#tickets');};store.set('trip-key',null);
-const copy=async(t,b)=>{let ok=true;try{await navigator.clipboard.writeText(t);}catch{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{ok=false;}a.remove();b.focus({preventScroll:true});}
-if(!ok)return say('This browser blocks copying. Press and hold the PNR to copy it.',true);b.dataset.t??=b.textContent;b.textContent='Copied';clearTimeout(b.back);b.back=setTimeout(()=>{b.textContent=b.dataset.t;},1800);};
+const copy=async(t,b,what='PNR')=>{let ok=true;try{await navigator.clipboard.writeText(t);}catch{const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy');}catch{ok=false;}a.remove();b.focus({preventScroll:true});}
+if(!ok)return say(`This browser blocks copying. Press and hold the ${what} to copy it.`,true);b.dataset.t??=b.textContent;b.textContent='Copied';clearTimeout(b.back);b.back=setTimeout(()=>{b.textContent=b.dataset.t;},1800);};
 $('copyall').onclick=()=>copy(LEGS.map(l=>`${l.a} → ${l.b}, ${l.day.slice(4)}, train ${l.t}, PNR ${l.pnr}`).join('\n'),$('copyall'));
 const TV=$('tview');let looking='';
 const ticket=async l=>{const P=$('tpic'),here=()=>looking===l.t,text=t=>{const p=document.createElement('p');p.textContent=t;P.replaceChildren(p);return p;};looking=l.t;
@@ -433,6 +468,34 @@ const view=u=>{W=G.photos;S.replaceChildren(...W.map(slide));V.showModal();S.scr
 const turn=d=>S.scrollBy({left:d*S.clientWidth,behavior:calm?'auto':'smooth'});
 S.onscroll=cap;V.onclose=()=>S.replaceChildren();V.querySelector('.vx').onclick=()=>V.close();V.querySelector('.vp').onclick=()=>turn(-1);V.querySelector('.vn').onclick=()=>turn(1);V.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target.tagName!=='VIDEO'){e.preventDefault();turn(d);}};
 
+/* Kashmir: weather for four places, the hotel on a map, and local news. Nothing here is fetched until the tab is opened. */
+const KP=[['Srinagar',34.084,74.797],['Gulmarg',34.048,74.380],['Pahalgam',34.016,75.315],['Sonamarg',34.303,75.297]],keep=k=>{try{return JSON.parse(store.get(k));}catch{return null;}};
+let WX=keep('trip-wx'),NK=keep('trip-nk'),spot=0,wBad=false,nBad=false,kBusy=false,more=false;
+$('wplace').innerHTML=KP.map(([n],i)=>`<label><input type="radio" name="wp" value="${i}"${i?'':' checked'}><span>${n}</span></label>`).join('');
+const again=(b,t)=>{b.innerHTML=`<p>${t}</p><button type="button" class="small">Try again</button>`;b.lastChild.onclick=()=>{b.innerHTML='<p>Loading…</p>';kash(true);};};
+const deg=n=>(Math.round(n)||0).toString().replace('-','\u2212')+'°',cloudy=c=>c===0||c===1?['Mostly clear','sun']:c===2?['Partly cloudy','partly']:c===45||c===48?['Fog','fog']:['Cloudy, mostly dry','cloud'];
+/* words for a day: the chance and the temperature decide, since the model's own snow depth is rough in the mountains */
+const daily=(d,i)=>{const p=d.precipitation_probability_max[i]||0,mm=d.precipitation_sum[i]||0,hi=d.temperature_2m_max[i],lo=d.temperature_2m_min[i];if(p<30||mm<.5)return cloudy(d.weather_code[i]);
+const k=hi<=1?['snow','snowy']:lo>=2?['rain','rain']:['rain or snow','mixed'],s=(mm<2.5?'light ':'')+k[0]+(p>=60?' likely':' possible');return [`${s[0].toUpperCase()+s.slice(1)}, ${p}%`,k[1],p>=60&&mm>=2.5,k[0]];};
+const wname=s=>F({weekday:'short',day:'numeric',month:'short'}).format(new Date(s+'T12:00:00+05:30')).replace(',','');
+const weather=()=>{const b=$('wbody'),t=today();if(!WX||!WX.d.some(x=>x.daily.time.at(-1)>=t))return wBad?again(b,'The weather didn’t load.'):b.innerHTML='<p>Loading the weather…</p>';
+const d=WX.d[spot].daily,end=t<'2027-01-01'?'2027-01-03':new Date(Date.parse(t)+2*864e5).toISOString().slice(0,10)>'2027-01-03'?new Date(Date.parse(t)+2*864e5).toISOString().slice(0,10):'2027-01-03',I=d.time.map((x,i)=>i).filter(i=>d.time[i]>=t&&d.time[i]<=end&&d.temperature_2m_max[i]!=null&&d.temperature_2m_min[i]!=null);
+const lo=Math.min(-1,...I.map(i=>d.temperature_2m_min[i])),hi=Math.max(1,...I.map(i=>d.temperature_2m_max[i])),pc=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%',A=NK?.now,real=!spot&&A&&Date.now()-new Date(A.at)<108e5,c=WX.d[spot].current,fresh=c&&Date.now()-WX.at<72e5;
+const top=real?`<div class="wnow"><b>${deg(A.c)}</b><p><strong>${esc(A.sky||'Now')}</strong><span class="mute">Measured at Srinagar airport at ${hm(A.at)}</span></p></div>`:fresh?`<div class="wnow"><b>${deg(c.temperature_2m)}</b><p><strong>${cloudy(c.weather_code)[0].split(',')[0]}</strong><span class="mute">About now, by the forecast</span></p></div>`:'';
+const bad=I.filter(i=>d.time[i]>='2026-12-31'&&d.time[i]<='2027-01-03'&&daily(d,i)[2]),day3=bad.some(i=>d.time[i]==='2027-01-03'),kind=bad.length?daily(d,bad.at(-1))[3]:'';
+b.innerHTML=top+(bad.length?`<p class="warn">${kind[0].toUpperCase()+kind.slice(1)} likely on ${bad.map(i=>wname(d.time[i])).join(' and ')}${day3?', the day you go back. Check your trains the evening before.':'.'}</p>`:'')+I.map(i=>{const[w,k]=daily(d,i),n=d.time[i];
+return `<div class="wday"><div><b>${n===t?'Today':wname(n)}</b>${n==='2026-12-31'?'<small>You arrive 18:05</small>':n==='2027-01-03'?'<small>You leave 08:00</small>':''}</div>${ico(k)}<div><div class="deg"><span>${deg(d.temperature_2m_min[i])}</span><i style="--l:${pc(d.temperature_2m_min[i])};--r:calc(100% - ${pc(d.temperature_2m_max[i])});--z:${pc(0)}"></i><span>${deg(d.temperature_2m_max[i])}</span></div><small class="say">${w}</small></div></div>`;}).join('')+(Date.now()-WX.at>72e5?`<p class="mute">Saved forecast from ${full(WX.at)}.</p>`:'');};
+const ago=s=>{const m=Math.max(1,Math.round((Date.now()-new Date(s))/6e4));return m<60?`${m} min ago`:m<1440?`${Math.floor(m/60)} h ago`:day(s);};
+const news=()=>{const b=$('nbody');if(!NK?.news?.length)return nBad?again(b,'The news didn’t load.'):b.innerHTML='<p>Loading the news…</p>';
+const L=NK.news.filter(n=>val('nk')==='all'||n.trip),S=more?L:L.slice(0,8);b.innerHTML=L.length?`<ul class="nlist">${S.map(n=>`<li><a href="${esc(/^https:\/\//.test(n.u)?n.u:'#')}" target="_blank" rel="noopener">${esc(n.t)}<small>${esc(n.from)}, ${ago(n.at)}</small></a></li>`).join('')}</ul>${L.length>S.length?`<button type="button" class="small">Show ${L.length-S.length} more</button>`:''}`:'<p>Nothing about travel or weather in the last 3 days.</p>';
+const x=b.querySelector('button');if(x)x.onclick=()=>{more=true;news();b.querySelectorAll('.nlist a')[8]?.focus({preventScroll:true});};};
+const kash=async force=>{weather();news();if(!$('hmap').firstChild){const f=document.createElement('iframe');f.title='Google map of Crown Plaza Residency, Srinagar';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;f.src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3304.423360564324!2d74.8192182!3d34.08429340000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38e18f869bab5b35%3A0xfcb9e2d1e6c8b3d2!2sCrown%20Plaza%20Residency%20Srinagar!5e0!3m2!1sen!2s!4v1798601807049!5m2!1sen!2s';$('hmap').append(f);}
+if(kBusy)return;kBusy=true;const old=(x,m)=>force||!x||Date.now()-x.got>m*6e4;await Promise.all([old(WX&&{got:WX.at},30)&&(async()=>{try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${KP.map(p=>p[1])}&longitude=${KP.map(p=>p[2])}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=7&models=ecmwf_aifs025_single`),j=await r.json();if(!r.ok||j.length!==4||!j.every(x=>x.daily?.time?.length))throw 0;WX={at:Date.now(),d:j};wBad=false;store.set('trip-wx',JSON.stringify(WX));}catch{wBad=true;}weather();})(),
+API&&old(NK,15)&&(async()=>{try{const j=await (await fetch(API+'?what=kashmir')).json();if(!Array.isArray(j.news))throw 0;NK={got:Date.now(),news:j.news.length?j.news:NK?.news||[],now:j.now};nBad=!NK.news.length;store.set('trip-nk',JSON.stringify(NK));}catch{nBad=true;}news();weather();})()]);kBusy=false;};
+$('wplace').onchange=e=>{spot=+e.target.value;weather();};all('input[name=nk]').forEach(r=>r.onchange=()=>{more=false;news();});
+$('hcopy').onclick=()=>copy('Crown Plaza Residency, Munawar Link Road, Munawara Abad, Srinagar 190001',$('hcopy'),'address');
+setInterval(()=>{if(at===3&&!document.hidden)kash();},6e5);document.addEventListener('visibilitychange',()=>{if(at===3&&!document.hidden)kash();});
+
 const pick=(n,names)=>names.map(m=>`<label><input type="radio" name="${n}" value="${esc(m)}"><span class="chip">${av(m)}${esc(m)}</span></label>`).join('');photos();
 const fill=()=>{$('paidby').innerHTML=pick('paidby',T.members);
 $('who').innerHTML=T.members.map(m=>`<div><label><input type="checkbox" value="${esc(m)}" checked><span class="chip">${av(m)}${esc(m)}</span></label><input data-n="${esc(m)}" inputmode="decimal" aria-label="${esc(m)}’s share in rupees"></div>`).join('');
@@ -441,7 +504,7 @@ reset();money();};
 const load=u=>fetch(u).then(r=>r.ok?r.json():[]).then(j=>Array.isArray(j)?j:j.readings||[]).catch(()=>[]);
 load('data.json?'+Date.now()).then(r=>{tickets(r);if(!D.length)$('sum').textContent='The readings didn’t load. Please refresh the page.';});
 /* an old copy of this page, kept by a browser or left open on a phone, replaces itself with the newest one, unless something is open or half typed */
-const BUILD='dc3561e6';let looked=0,pulled=Date.now();
+const BUILD='3408f87f';let looked=0,pulled=Date.now();
 const midway=()=>!!document.querySelector('dialog[open]')||[...document.querySelectorAll('input')].some(i=>/^(text|number|search|url)$/.test(i.type)&&i.value!==i.defaultValue);
 const newest=async()=>{if(document.hidden||Date.now()-looked<6e4)return;looked=Date.now();let v='';try{const r=await fetch('build.txt?'+looked,{cache:'no-store'});if(r.ok)v=(await r.text()).trim();}catch{return;}
 if(/^[0-9a-f]{8}$/.test(v)&&v!==BUILD&&new URLSearchParams(location.search).get('u')!==v&&!midway())return location.replace(location.pathname+'?u='+v+location.hash);if(API&&Date.now()-pulled>12e4)pull();};
