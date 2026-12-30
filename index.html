@@ -74,7 +74,7 @@ input:checked+.chip .av{transform:scale(1.08) rotate(-6deg)}
 .ready .hero{transition:height .6s cubic-bezier(.3,0,.1,1)}.ready .art{transition:transform .6s cubic-bezier(.3,0,.1,1)}
 
 /* ---- tabs: a thumb bar on phones, a floating bar on wide screens ---- */
-nav{--w:calc((100% - 12px)/4);position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:22px;background:var(--glass);box-shadow:0 12px 34px -8px var(--shadow),0 0 0 1px var(--line)}
+nav{--w:calc((100% - 12px)/5);position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:22px;background:var(--glass);box-shadow:0 12px 34px -8px var(--shadow),0 0 0 1px var(--line)}
 nav::before{content:"";position:absolute;top:6px;bottom:6px;left:6px;width:var(--w);border-radius:16px;background:var(--crocus);transform:translateX(calc(var(--i,0)*100%));transition:transform .45s cubic-bezier(.3,1.35,.45,1)}
 nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:16px;color:var(--mute);font-size:14px;font-weight:600;line-height:1.2;text-decoration:none;transition:color .25s}nav a[aria-current]{color:var(--on)}nav a[aria-current] .ic{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes hop{40%{transform:translateY(-4px) scale(1.08)}}
@@ -160,6 +160,10 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 .legs{display:grid;gap:11px;font-size:15px;line-height:1.45}.legs li{display:grid;grid-template-columns:24px 1fr;gap:11px}.legs .ic{width:24px;height:20px;margin-top:1px;fill:var(--crocus);stroke:none}.legs li+li .ic{transform:scaleX(-1)}
 .nhead{display:grid;gap:14px}.nlist li{border-top:1px solid var(--line)}.nlist li:first-child{border-top:0}.nlist a{display:block;padding:12px 0;color:inherit;text-decoration:none;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.nlist small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--mute)}@media(hover:hover){.nlist a:hover{color:var(--crocus)}}#nbody button{margin-top:8px}
 
+/* ---- AI help ---- */
+textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--page);border:1.5px solid var(--edge);border-radius:12px;padding:10px 14px;width:100%;resize:vertical}textarea:focus{outline:0;border-color:var(--crocus);box-shadow:0 0 0 3px var(--ring)}textarea::placeholder{color:var(--mute);opacity:.85}
+.sugs{display:flex;flex-wrap:wrap;gap:8px}.sugs button{border-color:transparent;background:var(--tint);text-align:left}.ask .row .btn{flex:1 1 130px}.pday{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.pday:first-child{border:0;padding-top:0}.pday:last-child{padding-bottom:0}.pday>.ic{width:28px;height:28px;color:var(--crocus)}.pday b{line-height:1.3}.pday p{line-height:1.45;margin-top:2px}.pday small{display:block;margin-top:4px;font-size:14px;color:var(--mute)}.gone{opacity:.62}
+
 /* ---- messages ---- */
 .msg{position:fixed;z-index:30;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:8px;padding:8px 8px 8px 18px;min-height:52px;border-radius:16px;background:var(--toast);color:var(--ontoast);font-weight:500;line-height:1.35;box-shadow:0 16px 36px -10px #12043073;animation:toast .45s cubic-bezier(.2,1.25,.4,1)}@keyframes toast{from{opacity:0;transform:translate(-50%,30px) scale(.94)}}
 .msg.bad{background:#a3201a;color:#fff}.msg span{padding:4px 8px 4px 0}.msg button{min-height:40px;padding:4px 14px;border:0;background:#ffffff2e;color:inherit;border-radius:11px}:root[data-mode=purple] .msg:not(.bad) button{background:#24104f1f}.msg .no{width:40px;padding:0;background:none!important;flex:none}
@@ -167,10 +171,11 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 @media(max-width:699px){.log thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.log tr{display:block;padding:13px 0;border-top:1px solid var(--line)}.log td{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;border:0;padding:3px 0}.log td[data-l]::before{content:attr(data-l);color:var(--mute)}.log td:first-child{font-weight:700;font-size:18px}.log td.nil{display:none}}
 @media(min-width:640px){.word h1{font-size:clamp(52px,7.3vw,106px)}.hero{height:calc(var(--h) + 104px)}.word{grid-template:"t m" auto "n ." auto "x ." auto/1fr auto;padding-top:22px;gap:2px 20px}.word #count{font-size:clamp(21px,2.2vw,30px);margin-top:6px}.word #next{font-size:17px}.modes{align-self:start}.photos{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.panel{padding:24px}.add .main{justify-self:start}.now{grid-template-columns:1fr auto;align-items:center}.now strong{font-size:clamp(27px,3.4vw,34px)}.syncbox{justify-items:end;text-align:right}.hero.low .word{padding-top:16px}}
 @media(min-width:700px){th{padding-top:0;border:0}.vp,.vn{display:inline-flex}.strip figure{padding:64px 84px calc(84px + env(safe-area-inset-bottom))}
-.dock{position:sticky;top:0;z-index:20;padding:8px max(18px,calc((100% - 1184px)/2)) 20px;background:linear-gradient(var(--page) 74%,transparent)}nav{position:relative;left:auto;right:auto;bottom:auto;width:max-content;grid-template-columns:repeat(4,132px)}nav a{flex-direction:row;gap:8px;min-height:46px;font-size:16px}.msg{bottom:28px}main{padding-bottom:64px}#gate{scroll-margin:96px}}
+.dock{position:sticky;top:0;z-index:20;padding:8px max(18px,calc((100% - 1184px)/2)) 20px;background:linear-gradient(var(--page) 74%,transparent)}nav{position:relative;left:auto;right:auto;bottom:auto}nav a{flex-direction:row;gap:7px;min-height:46px;font-size:15px}.msg{bottom:28px}main{padding-bottom:64px}#gate{scroll-margin:96px}}
 @container(max-width:315px){.tk{grid-template-columns:repeat(2,minmax(0,1fr))}.tk .sv{grid-column:1/-1}}
 @container(min-width:470px){.rake{margin:9px -22px 0;padding:0 22px 9px}.tk{gap:10px}.tk>*{font-size:16px}.stub{grid-template-columns:minmax(212px,.8fr) 1fr;gap:26px;padding:20px 22px 16px}.band{padding:18px 22px 16px}.pax{grid-template-columns:1fr;gap:12px;align-content:center}.pax li{grid-template-columns:30px 1fr auto;gap:0 10px}.pax .av{width:30px;height:30px;font-size:15px;grid-column:1;grid-row:1/3}.pax .nm{grid-column:2;grid-row:1;font-size:16px;font-weight:600;line-height:1.25}.pax .ch{grid-column:2;grid-row:2}.pax b{grid-column:3;grid-row:1/3}.pax li.no .nm{grid-row:1/3}.pax li.no .ch{display:none}.route b{font-size:23px}}
 @media(max-width:399px){#wplace{grid-template-columns:1fr 1fr}.wday{grid-template-columns:88px 24px 1fr;gap:0 9px}}@media(min-width:640px){.nhead{grid-template-columns:1fr 280px;align-items:center}}
+@media(max-width:699px){nav a{font-size:12.5px;line-height:1.08;text-align:center;justify-content:flex-start;padding:7px 2px 5px;min-height:62px}nav a span{max-width:54px}}@media(min-width:900px){nav{width:max-content;grid-template-columns:repeat(5,164px)}nav a{font-size:16px}}
 @media(min-width:960px){.valley{grid-template-columns:1fr 1fr;gap:26px}.news{grid-column:1/-1}.nlist{columns:2;column-gap:44px}.nlist li{break-inside:avoid}.nlist li:first-child{border-top:1px solid var(--line)}.ways{grid-template-columns:1fr 1fr;gap:34px}.split{grid-template-columns:400px 1fr;gap:26px;align-items:start}.add{grid-template:auto auto auto 1fr/1fr 1.05fr;column-gap:36px;align-items:start}.care{grid-column:2;grid-row:1/5}#xopen{display:none}}
 @media(min-width:640px) and (max-height:500px){.strip figure{padding:10px 84px calc(66px + env(safe-area-inset-bottom))}}
 @media(max-width:959px){#xform:not(.open){display:none}}@media(min-width:960px){#xcancel.new{display:none}}
@@ -204,6 +209,7 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 <symbol id="i-mixed" viewBox="0 0 24 24"><path d="M7.200 14.500h9.600a3.700 3.700 0 0 0 .5-7.360 5.300 5.300 0 0 0-10.200-.840A4.150 4.150 0 0 0 7.200 14.500zM8.200 17.800l-1 3M12 18h.01M12 21.300h.01M16.800 17.800l-1 3"/></symbol>
 <symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 8h13M7 12h13M4 16h12"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.500 3.500h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M10.500 4.500c.7 4.600 2.400 6.300 7 7-4.600.7-6.300 2.400-7 7-.7-4.600-2.400-6.300-7-7 4.600-.7 6.300-2.400 7-7zM18.500 3v4M16.500 5h4M19 17.500v3M17.500 19h3"/></symbol>
 <symbol id="i-train" viewBox="0 0 24 20"><path fill-rule="evenodd" d="M23.5 14.500C22.5 8 18 4 12 4H1v10.500zM10.5 7h-3v3.500h3zM5.8 7h-3v3.500h3zM18 9.800C16.8 8 15 7 12.5 7v3.500h5.800zM3 16h6v1.700H3zM14 16h6v1.700h-6z"/></symbol>
 </defs></svg>
 
@@ -216,7 +222,7 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 <div class="modes" role="group" aria-label="Colours"><button type="button" data-m="light"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Light</button><button type="button" data-m="purple"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>Purple</button></div></div>
 </header>
 
-<div class="dock"><nav id="nav" aria-label="Sections"><a href="#tickets"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>Tickets</a><a href="#expenses"><svg class="ic" aria-hidden="true"><use href="#i-money"/></svg>Expenses</a><a href="#photos"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg>Photos</a><a href="#kashmir"><svg class="ic" aria-hidden="true"><use href="#i-mount"/></svg>Kashmir</a></nav></div>
+<div class="dock"><nav id="nav" aria-label="Sections"><a href="#tickets"><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg>Tickets</a><a href="#expenses"><svg class="ic" aria-hidden="true"><use href="#i-money"/></svg>Expenses</a><a href="#photos"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg>Photos</a><a href="#hotel"><svg class="ic" aria-hidden="true"><use href="#i-mount"/></svg><span>Hotel &amp; Weather</span></a><a href="#ai"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>AI Help</a></nav></div>
 
 <main>
 <section id="gate" class="gate tab" hidden><form class="panel" id="pinform">
@@ -259,7 +265,7 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 <div class="galhead"><p id="pcount"></p><a class="btn" id="album" href="https://photos.app.goo.gl/i5mU7NdZ1speUhyY7" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>View all uploaded photos</a></div>
 <div class="empty" id="plist"></div></section>
 
-<section id="tab-kashmir" class="tab" hidden><div class="valley">
+<section id="tab-hotel" class="tab" hidden><div class="valley">
 <div class="panel wx"><h2>Weather</h2><div class="seg" id="wplace" role="radiogroup" aria-label="Place"></div>
 <div id="wbody"></div>
 <p class="mute">Forecast from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, using the ECMWF AIFS model. Official one: <a href="https://mausam.imd.gov.in/srinagar/" target="_blank" rel="noopener">MeT Srinagar</a>.</p></div>
@@ -271,6 +277,14 @@ dialog button,dialog .btn{background:#ffffff26;border-color:transparent;color:#f
 <p class="mute">Phone 084910 47066. <a href="https://crownplazakashmir.co.in/" target="_blank" rel="noopener">Hotel website</a></p></div></article>
 <div class="panel news"><div class="nhead"><h2>News from Kashmir</h2><div class="seg" role="radiogroup" aria-label="Which news"><label><input type="radio" name="nk" value="trip" checked><span>For your trip</span></label><label><input type="radio" name="nk" value="all"><span>All news</span></label></div></div>
 <div id="nbody"></div><p class="mute">Headlines from the last 3 days from Kashmir Observer, Kashmir Life and Rising Kashmir. Each one opens on the paper’s own site.</p></div>
+</div></section>
+<section id="tab-ai" class="tab" hidden><div class="valley">
+<div class="panel ask"><h2>Ask AI about the trip</h2>
+<div class="sugs" id="sugs"></div>
+<label class="f">Your question<textarea id="q" rows="3" maxlength="600" placeholder="What should we wear in Gulmarg?"></textarea></label>
+<div class="row"><a class="btn main" id="askc" target="_blank" rel="noopener">Ask Claude</a><a class="btn" id="askg" target="_blank" rel="noopener">Ask ChatGPT</a></div>
+<p class="mute">Opens the app with your question and the trip details filled in: trains, delays, hotel, weather and headlines. Names and PNRs are left out. You need your own free account there. AI can be wrong, so check train times on the Tickets tab.</p></div>
+<div class="panel"><h2>Day plan</h2><div id="days"></div><p class="mute">Suggested by Claude on 30 Dec. The weather in it updates by itself. Check road and Gondola status in the morning.</p></div>
 </div></section>
 </main>
 
@@ -310,12 +324,12 @@ const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.h
 document.startViewTransition(()=>mode(m)).ready.then(()=>ROOT.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(.5,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});});
 
 /* sections */
-const TABS=['tickets','expenses','photos','kashmir'];let at=-1,opening=null,failed=false;
-const route=()=>{const i=Math.max(0,TABS.indexOf(location.hash.slice(1))),priv=i>0;
+const TABS=['tickets','expenses','photos','hotel','ai'];let at=-1,opening=null,failed=false;
+const route=()=>{const i=Math.max(0,TABS.indexOf(location.hash.slice(1).replace('kashmir','hotel'))),priv=i>0;
 if(at>=0&&at!==i){document.body.style.setProperty('--way',i>at?1:-1);scrollTo({top:0,behavior:'instant'});}at=i;$('nav').style.setProperty('--i',i);$('hero').classList.toggle('low',priv);
 all('#nav a').forEach((a,k)=>k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 const need=wantSync&&!pin,lost=i===1&&!T;
-$('tab-tickets').hidden=priv;$('gate').hidden=!need||!API;$('tab-expenses').hidden=i!==1||!T;$('tab-photos').hidden=i!==2;$('tab-kashmir').hidden=i!==3;if(i===3)kash();$('loading').hidden=!lost||failed||!API;$('retry').hidden=!lost||!failed;
+$('tab-tickets').hidden=priv;$('gate').hidden=!need||!API;$('tab-expenses').hidden=i!==1||!T;$('tab-photos').hidden=i!==2;$('tab-hotel').hidden=i!==3;$('tab-ai').hidden=i!==4;if(i>2)kash();if(i===4)ask();$('loading').hidden=!lost||failed||!API;$('retry').hidden=!lost||!failed;
 if(!API&&i===1)return say('Expenses aren’t connected yet.',true);peek();
 if(lost&&!failed)open_();if(need&&API)$('pin').focus();};
 /* quiet: fetched ahead of time while you look at the tickets, so the other tabs open at once */
@@ -497,7 +511,7 @@ const deg=n=>(Math.round(n)||0).toString().replace('-','\u2212')+'°',cloudy=c=>
 const daily=(d,i)=>{const p=d.precipitation_probability_max[i]||0,mm=d.precipitation_sum[i]||0,hi=d.temperature_2m_max[i],lo=d.temperature_2m_min[i];if(p<30||mm<.5)return cloudy(d.weather_code[i]);
 const k=hi<=1?['snow','snowy']:lo>=2?['rain','rain']:['rain or snow','mixed'],s=(mm<2.5?'light ':'')+k[0]+(p>=60?' likely':' possible');return [`${s[0].toUpperCase()+s.slice(1)}, ${p}%`,k[1],p>=60&&mm>=2.5,k[0]];};
 const wname=s=>F({weekday:'short',day:'numeric',month:'short'}).format(new Date(s+'T12:00:00+05:30')).replace(',','');
-const weather=()=>{const b=$('wbody'),t=today();if(!WX||!WX.d.some(x=>x.daily.time.at(-1)>=t))return wBad?again(b,'The weather didn’t load.'):b.innerHTML='<p>Loading the weather…</p>';
+const weather=()=>{plan();const b=$('wbody'),t=today();if(!WX||!WX.d.some(x=>x.daily.time.at(-1)>=t))return wBad?again(b,'The weather didn’t load.'):b.innerHTML='<p>Loading the weather…</p>';
 const d=WX.d[spot].daily,end=t<'2027-01-01'?'2027-01-03':new Date(Date.parse(t)+2*864e5).toISOString().slice(0,10)>'2027-01-03'?new Date(Date.parse(t)+2*864e5).toISOString().slice(0,10):'2027-01-03',I=d.time.map((x,i)=>i).filter(i=>d.time[i]>=t&&d.time[i]<=end&&d.temperature_2m_max[i]!=null&&d.temperature_2m_min[i]!=null);
 const lo=Math.min(-1,...I.map(i=>d.temperature_2m_min[i])),hi=Math.max(1,...I.map(i=>d.temperature_2m_max[i])),pc=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%',A=NK?.now,real=!spot&&A&&Date.now()-new Date(A.at)<108e5,c=WX.d[spot].current,fresh=c&&Date.now()-WX.at<72e5;
 const top=real?`<div class="wnow"><b>${deg(A.c)}</b><p><strong>${esc(A.sky||'Now')}</strong><span class="mute">Measured at Srinagar airport at ${hm(A.at)}</span></p></div>`:fresh?`<div class="wnow"><b>${deg(c.temperature_2m)}</b><p><strong>${cloudy(c.weather_code)[0].split(',')[0]}</strong><span class="mute">About now, by the forecast</span></p></div>`:'';
@@ -508,12 +522,23 @@ const ago=s=>{const m=Math.max(1,Math.round((Date.now()-new Date(s))/6e4));retur
 const news=()=>{const b=$('nbody');if(!NK?.news?.length)return nBad?again(b,'The news didn’t load.'):b.innerHTML='<p>Loading the news…</p>';
 const L=NK.news.filter(n=>val('nk')==='all'||n.trip),S=more?L:L.slice(0,8);b.innerHTML=L.length?`<ul class="nlist">${S.map(n=>`<li><a href="${esc(/^https:\/\//.test(n.u)?n.u:'#')}" target="_blank" rel="noopener">${esc(n.t)}<small>${esc(n.from)}, ${ago(n.at)}</small></a></li>`).join('')}</ul>${L.length>S.length?`<button type="button" class="small">Show ${L.length-S.length} more</button>`:''}`:'<p>Nothing about travel or weather in the last 3 days.</p>';
 const x=b.querySelector('button');if(x)x.onclick=()=>{more=true;news();b.querySelectorAll('.nlist a')[8]?.focus({preventScroll:true});};};
-const kash=async force=>{weather();news();if(!$('hmap').firstChild){const f=document.createElement('iframe');f.title='Google map of Crown Plaza Residency, Srinagar';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;f.src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3304.423360564324!2d74.8192182!3d34.08429340000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38e18f869bab5b35%3A0xfcb9e2d1e6c8b3d2!2sCrown%20Plaza%20Residency%20Srinagar!5e0!3m2!1sen!2s!4v1798601807049!5m2!1sen!2s';$('hmap').append(f);}
+const kash=async force=>{weather();news();if(at===3&&!$('hmap').firstChild){const f=document.createElement('iframe');f.title='Google map of Crown Plaza Residency, Srinagar';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;f.src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3304.423360564324!2d74.8192182!3d34.08429340000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38e18f869bab5b35%3A0xfcb9e2d1e6c8b3d2!2sCrown%20Plaza%20Residency%20Srinagar!5e0!3m2!1sen!2s!4v1798601807049!5m2!1sen!2s';$('hmap').append(f);}
 if(kBusy)return;kBusy=true;const old=(x,m)=>force||!x||Date.now()-x.got>m*6e4;await Promise.all([old(WX&&{got:WX.at},30)&&(async()=>{try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${KP.map(p=>p[1])}&longitude=${KP.map(p=>p[2])}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=7&models=ecmwf_aifs025_single`),j=await r.json();if(!r.ok||j.length!==4||!j.every(x=>x.daily?.time?.length))throw 0;WX={at:Date.now(),d:j};wBad=false;store.set('trip-wx',JSON.stringify(WX));}catch{wBad=true;}weather();})(),
 API&&old(NK,15)&&(async()=>{try{const j=await (await fetch(API+'?what=kashmir')).json();if(!Array.isArray(j.news))throw 0;NK={got:Date.now(),news:j.news.length?j.news:NK?.news||[],now:j.now};nBad=!NK.news.length;store.set('trip-nk',JSON.stringify(NK));}catch{nBad=true;}news();weather();})()]);kBusy=false;};
 $('wplace').onchange=e=>{spot=+e.target.value;weather();};all('input[name=nk]').forEach(r=>r.onchange=()=>{more=false;news();});
 $('hcopy').onclick=()=>copy('Crown Plaza Residency, Munawar Link Road, Munawara Abad, Srinagar 190001',$('hcopy'),'address');
-setInterval(()=>{if(at===3&&!document.hidden)kash();},6e5);document.addEventListener('visibilitychange',()=>{if(at===3&&!document.hidden)kash();});
+setInterval(()=>{if(at>2&&!document.hidden)kash();},6e5);document.addEventListener('visibilitychange',()=>{if(at>2&&!document.hidden)kash();});
+
+/* AI Help: a day plan that follows the forecast, and a question box that hands the trip details to an AI app */
+const PLANS=[['2026-12-31',0,'Reach Srinagar','Your train gets in at 18:05. Go to the hotel and have dinner nearby.'],['2027-01-01',1,'Gulmarg and the Gondola','Keep the full day. Check Gondola tickets online the day before, and ask the driver about snow chains.'],['2027-01-02',0,'Srinagar','Dal Lake and a shikara, the Mughal gardens and the old city, all close to the hotel.'],['2027-01-03',0,'Back home','Leave the hotel by about 06:15 for the 08:00 train.']];
+const sky=(n,k)=>{const d=WX?.d?.[k]?.daily,i=d?d.time.indexOf(n):-1;return i<0||d.temperature_2m_max[i]==null?null:{w:daily(d,i),lo:deg(d.temperature_2m_min[i]),hi:deg(d.temperature_2m_max[i]),p:d.precipitation_probability_max[i]||0};};
+const plan=()=>{const a=sky('2027-01-01',1),b=sky('2027-01-02',1),t=today(),swap=t<'2027-01-02'&&a&&b&&a.p>=60&&b.p<a.p-20;
+$('days').innerHTML=(swap?'<p class="warn">The forecast has changed. 2 Jan now looks better for Gulmarg, so swap the two days.</p>':'')+PLANS.map(([n,k,h,s])=>{const x=sky(n,k);return `<div class="pday${n<t?' gone':''}">${ico(x?x.w[1]:'cloud')}<div><b>${wname(n)}: ${h}</b><p>${s}</p>${x?`<small>${KP[k][0]} ${x.lo} to ${x.hi}. ${x.w[0]}</small>`:''}</div></div>`;}).join('');};
+const facts=()=>[`We are three friends from Delhi on a Kashmir trip, 31 Dec 2026 to 3 Jan 2027. It is now ${full(Date.now())} IST.`,...LEGS.map(l=>{const a=about(l),z=of(l.t).at(-1);return `Train ${l.t} ${l.a} to ${l.b}, ${l.day}, ${l.dep.slice(11)} to ${l.arr.slice(11)}, platform ${a.pf} to ${a.pt}${a.exp>0?`, expected ${a.exp} min late`:''}, ${z?three(z).every(cnf)?'confirmed':three(z).join(', '):'status unknown'}.`;}),
+'Hotel: Crown Plaza Residency, Munawar Link Road, Srinagar, 31 Dec to 3 Jan, 12.7 km from Srinagar station.',...PLANS.map(([n,k])=>{const x=sky(n,k);return x?`Forecast ${KP[k][0]} ${wname(n)}: ${x.lo} to ${x.hi}, ${x.w[0]}.`:'';}),...(NK?.news||[]).filter(n=>n.trip).slice(0,5).map(n=>`Headline: ${n.t}`)].filter(Boolean).join('\n');
+const ask=()=>{const q=$('q').value.trim()||'What should we know and prepare for this trip?',m=encodeURIComponent(`${q}\n\nAnswer in short, simple English. Look up anything that may have changed.\n\nTrip details:\n${facts()}`);$('askc').href='https://claude.ai/new?q='+m;$('askg').href='https://chatgpt.com/?q='+m;};
+$('q').oninput=ask;for(const i of['askc','askg'])for(const v of['pointerdown','focus','click'])$(i).addEventListener(v,ask);
+$('sugs').innerHTML=['What should we wear and pack?','What if we miss the Srinagar train at Katra?','Good places for dinner near our hotel?','What can we do in Srinagar if it snows?','What is a fair price for a taxi and shikara?'].map(s=>`<button type="button" class="small">${s}</button>`).join('');all('#sugs button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;ask();$('askc').focus({preventScroll:true});});
 
 const pick=(n,names)=>names.map(m=>`<label><input type="radio" name="${n}" value="${esc(m)}"><span class="chip">${av(m)}${esc(m)}</span></label>`).join('');photos();
 const fill=()=>{$('paidby').innerHTML=pick('paidby',T.members);
@@ -523,8 +548,8 @@ reset();money();};
 const load=u=>fetch(u).then(r=>r.ok?r.json():[]).then(j=>Array.isArray(j)?j:j.readings||[]).catch(()=>[]);
 load('data.json?'+Date.now()).then(r=>{tickets(r);if(!D.length)$('sum').textContent='The readings didn’t load. Please refresh the page.';});
 /* an old copy of this page, kept by a browser or left open on a phone, replaces itself with the newest one, unless something is open or half typed */
-const BUILD='2b3c18df';let looked=0,pulled=Date.now();
-const midway=()=>!!document.querySelector('dialog[open]')||[...document.querySelectorAll('input')].some(i=>/^(text|number|search|url)$/.test(i.type)&&i.value!==i.defaultValue);
+const BUILD='6b37366a';let looked=0,pulled=Date.now();
+const midway=()=>!!document.querySelector('dialog[open]')||[...document.querySelectorAll('input,textarea')].some(i=>/^(text|number|search|url|textarea)$/.test(i.type)&&i.value!==i.defaultValue);
 const newest=async()=>{if(document.hidden||Date.now()-looked<6e4)return;looked=Date.now();let v='';try{const r=await fetch('build.txt?'+looked,{cache:'no-store'});if(r.ok)v=(await r.text()).trim();}catch{return;}
 if(/^[0-9a-f]{8}$/.test(v)&&v!==BUILD&&new URLSearchParams(location.search).get('u')!==v&&!midway())return location.replace(location.pathname+'?u='+v+location.hash);if(API&&Date.now()-pulled>12e4)pull();};
 if(new URLSearchParams(location.search).get('u')===BUILD)history.replaceState(null,'',location.pathname+location.hash);
